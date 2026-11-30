@@ -12,13 +12,13 @@ import '../widgets/career_timeline.dart';
 import '../../../../shared/widgets/responsive_navbar.dart';
 import '../../../../shared/widgets/scroll_progress_indicator.dart';
 import '../../../about/presentation/screens/about_section.dart';
-import '../../../../screens/contact_section.dart';
-import '../../../../screens/pricing_section.dart';
-import '../../../../screens/privacy_policy_screen.dart';
+import '../../../contact/presentation/screens/contact_section.dart';
+import '../../../pricing/presentation/screens/pricing_section.dart';
+import '../../../legal/presentation/screens/privacy_policy_screen.dart';
 import '../../../projects/presentation/screens/projects_section.dart';
 import '../../../services/presentation/screens/services_screen.dart';
 import '../../../skills/presentation/screens/skills_section.dart';
-import '../../../../screens/terms_conditions_screen.dart';
+import '../../../legal/presentation/screens/terms_conditions_screen.dart';
 
 class HomeSection extends ConsumerStatefulWidget {
   const HomeSection({super.key});

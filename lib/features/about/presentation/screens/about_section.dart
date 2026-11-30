@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/helpers/ui_helper.dart';
 import '../../../../shared/widgets/scroll_progress_indicator.dart';
-import '../../../../screens/contact_section.dart';
+import '../../../contact/presentation/screens/contact_section.dart';
 import '../../../projects/presentation/screens/projects_section.dart';
 
 class AboutSection extends StatefulWidget {

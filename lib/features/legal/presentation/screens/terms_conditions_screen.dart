@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../shared/helpers/ui_helper.dart';
-import '../widgets/legal/legal_section_card.dart';
-import '../shared/widgets/scroll_progress_indicator.dart';
-import '../core/theme/app_theme.dart';
+import '../../../../shared/helpers/ui_helper.dart';
+import '../widgets/legal_section_card.dart';
+import '../../../../shared/widgets/scroll_progress_indicator.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class TermsConditionsScreen extends StatefulWidget {
   const TermsConditionsScreen({super.key});

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../core/theme/app_theme.dart';
-import '../shared/widgets/scroll_progress_indicator.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../shared/widgets/scroll_progress_indicator.dart';
 
 class PricingSection extends StatefulWidget {
   const PricingSection({super.key});
