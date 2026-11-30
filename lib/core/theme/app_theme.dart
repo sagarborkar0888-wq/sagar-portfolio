@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   // Brand Colors
@@ -33,14 +34,48 @@ class AppTheme {
     end: Alignment.bottomCenter,
   );
 
+  // Font Helpers
+  static TextStyle headingStyle({
+    double? fontSize,
+    FontWeight? fontWeight,
+    Color? color,
+    double? letterSpacing,
+    double? height,
+  }) {
+    return GoogleFonts.spaceGrotesk(
+      fontSize: fontSize,
+      fontWeight: fontWeight ?? FontWeight.bold,
+      color: color,
+      letterSpacing: letterSpacing,
+      height: height,
+    );
+  }
+
+  static TextStyle bodyStyle({
+    double? fontSize,
+    FontWeight? fontWeight,
+    Color? color,
+    double? letterSpacing,
+    double? height,
+  }) {
+    return GoogleFonts.inter(
+      fontSize: fontSize,
+      fontWeight: fontWeight ?? FontWeight.normal,
+      color: color,
+      letterSpacing: letterSpacing,
+      height: height,
+    );
+  }
+
   static ThemeData get darkTheme {
+    final baseTextTheme = GoogleFonts.interTextTheme(ThemeData.dark().textTheme);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      scaffoldBackgroundColor: darkBackground,
+      scaffoldBackgroundColor: deepDarkBackground,
       colorScheme: const ColorScheme.dark(
-        primary: primaryBlue,
-        secondary: secondaryPurple,
+        primary: actionBlue,
+        secondary: primaryBlue,
         surface: darkSurface,
       ),
       appBarTheme: const AppBarTheme(
@@ -58,58 +93,59 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: primaryBlue,
+          backgroundColor: actionBlue,
           foregroundColor: Colors.white,
-          elevation: 4,
+          elevation: 2,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
           ),
-          textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+          textStyle: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 14),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: Colors.white,
-          side: const BorderSide(color: primaryBlue),
+          side: const BorderSide(color: actionBlue),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
           ),
-          textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+          textStyle: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 14),
         ),
       ),
-      textTheme: const TextTheme(
-        headlineLarge: TextStyle(
+      textTheme: baseTextTheme.copyWith(
+        headlineLarge: GoogleFonts.spaceGrotesk(
           fontSize: 36,
           fontWeight: FontWeight.bold,
           color: Colors.white,
           letterSpacing: -0.5,
         ),
-        headlineMedium: TextStyle(
+        headlineMedium: GoogleFonts.spaceGrotesk(
           fontSize: 28,
           fontWeight: FontWeight.bold,
           color: Colors.white,
         ),
-        titleLarge: TextStyle(
+        titleLarge: GoogleFonts.spaceGrotesk(
           fontSize: 20,
           fontWeight: FontWeight.w600,
           color: Colors.white,
         ),
-        bodyLarge: TextStyle(fontSize: 16, color: Colors.white70, height: 1.5),
-        bodyMedium: TextStyle(fontSize: 14, color: Colors.white60, height: 1.4),
+        bodyLarge: GoogleFonts.inter(fontSize: 16, color: Colors.white70, height: 1.5),
+        bodyMedium: GoogleFonts.inter(fontSize: 14, color: Colors.white60, height: 1.4),
       ),
     );
   }
 
   static ThemeData get lightTheme {
+    final baseTextTheme = GoogleFonts.interTextTheme(ThemeData.light().textTheme);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: const Color(0xFFF8FAFC),
       colorScheme: const ColorScheme.light(
-        primary: primaryBlue,
-        secondary: secondaryPurple,
+        primary: actionBlue,
+        secondary: primaryBlue,
         surface: Colors.white,
       ),
       appBarTheme: const AppBarTheme(
@@ -119,26 +155,46 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: primaryBlue,
+          backgroundColor: actionBlue,
           foregroundColor: Colors.white,
-          elevation: 4,
+          elevation: 2,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
           ),
-          textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+          textStyle: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 14),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: primaryBlue,
-          side: const BorderSide(color: primaryBlue),
+          foregroundColor: actionBlue,
+          side: const BorderSide(color: actionBlue),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
           ),
-          textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+          textStyle: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 14),
         ),
+      ),
+      textTheme: baseTextTheme.copyWith(
+        headlineLarge: GoogleFonts.spaceGrotesk(
+          fontSize: 36,
+          fontWeight: FontWeight.bold,
+          color: lightTextPrimary,
+          letterSpacing: -0.5,
+        ),
+        headlineMedium: GoogleFonts.spaceGrotesk(
+          fontSize: 28,
+          fontWeight: FontWeight.bold,
+          color: lightTextPrimary,
+        ),
+        titleLarge: GoogleFonts.spaceGrotesk(
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+          color: lightTextPrimary,
+        ),
+        bodyLarge: GoogleFonts.inter(fontSize: 16, color: Colors.black87, height: 1.5),
+        bodyMedium: GoogleFonts.inter(fontSize: 14, color: Colors.black54, height: 1.4),
       ),
     );
   }
