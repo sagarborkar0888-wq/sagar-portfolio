@@ -899,11 +899,11 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
     );
   }
 
-  // SERVICES / WHAT I DO CARD
+  // SERVICES & PRICING PACKAGES CARD
   Widget _buildServicesCard(BuildContext context, bool isDark) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
         color: isDark ? AppTheme.darkSurface : Colors.white,
         borderRadius: BorderRadius.circular(20),
@@ -913,59 +913,148 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
               : Colors.black.withValues(alpha: 0.08),
         ),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: AppTheme.actionBlue.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Icon(
-              Icons.devices_rounded,
-              color: AppTheme.actionBlue,
-              size: 28,
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AppTheme.actionBlue.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.devices_rounded,
+                  color: AppTheme.actionBlue,
+                  size: 28,
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Services & Pricing Packages',
+                      style: AppTheme.headingStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: isDark ? Colors.white : AppTheme.lightTextPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Cross-Platform Mobile Apps • Transparent Pricing Tiers • Custom UI Systems',
+                      style: AppTheme.bodyStyle(
+                        fontSize: 13,
+                        color: isDark ? Colors.white70 : Colors.black54,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Text(
+            'Explore comprehensive service capabilities or browse standard app development tiers with our dynamic cost estimator.',
+            style: AppTheme.bodyStyle(
+              fontSize: 14,
+              color: isDark ? Colors.white70 : Colors.black87,
+              height: 1.5,
             ),
           ),
-          const SizedBox(width: 18),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Freelance & Development Services',
-                  style: AppTheme.headingStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.bold,
-                    color: isDark ? Colors.white : AppTheme.lightTextPrimary,
+          const SizedBox(height: 22),
+          // Responsive Buttons: Stack on Mobile, Side-by-Side on Desktop
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final isMobile = constraints.maxWidth < 480;
+              final buttons = [
+                // Primary: What I Can Build
+                ElevatedButton.icon(
+                  onPressed: () {
+                    ref.read(activeSectionProvider.notifier).state =
+                        NavigationSection.services;
+                    UiHelper.navigateWithSlideTransition(
+                      context,
+                      const ServicesScreen(),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.actionBlue,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 14,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    elevation: 0,
+                  ),
+                  icon: const Icon(Icons.layers_outlined, size: 18),
+                  label: Text(
+                    'What I Can Build',
+                    style: AppTheme.bodyStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  'Cross-Platform Mobile Apps • Custom UI Systems • Performance Optimization',
-                  style: AppTheme.bodyStyle(
-                    fontSize: 13,
-                    color: isDark ? Colors.white70 : Colors.black54,
+                // Secondary (Outlined): View Pricing & Packages
+                OutlinedButton.icon(
+                  onPressed: () {
+                    UiHelper.navigateWithSlideTransition(
+                      context,
+                      const PricingSection(),
+                    );
+                  },
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor:
+                        isDark ? Colors.white : AppTheme.actionBlue,
+                    side: BorderSide(
+                      color: isDark
+                          ? Colors.white.withValues(alpha: 0.25)
+                          : AppTheme.actionBlue,
+                      width: 1.5,
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 14,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  icon: const Icon(Icons.request_quote_outlined, size: 18),
+                  label: Text(
+                    'View Pricing & Packages',
+                    style: AppTheme.bodyStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                      color: isDark ? Colors.white : AppTheme.actionBlue,
+                    ),
                   ),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 10),
-          IconButton(
-            onPressed: () {
-              ref.read(activeSectionProvider.notifier).state =
-                  NavigationSection.services;
-              UiHelper.navigateWithSlideTransition(
-                context,
-                const ServicesScreen(),
-              );
+              ];
+
+              return isMobile
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        buttons[0],
+                        const SizedBox(height: 10),
+                        buttons[1],
+                      ],
+                    )
+                  : Wrap(
+                      spacing: 12,
+                      runSpacing: 10,
+                      children: buttons,
+                    );
             },
-            icon: const Icon(
-              Icons.arrow_forward_ios_rounded,
-              size: 16,
-              color: AppTheme.actionBlue,
-            ),
           ),
         ],
       ),

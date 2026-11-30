@@ -213,3 +213,18 @@ Configured globally in `AppTheme.darkTheme` and `AppTheme.lightTheme`:
   - Passed `flutter analyze` with 0 issues.
   - Passed `flutter build web` in 40.6s.
   - Hot restarted Chrome web session (`task-523`) successfully.
+
+### [2026-11-30 - Home Services & Pricing Card Enhancement]
+**Dual Direct Action Buttons on Home Services Card**
+- **Home Screen (`lib/features/home/presentation/screens/home_section.dart`):**
+  - Updated `_buildServicesCard` to include two direct action buttons:
+    1. Primary CTA (`ElevatedButton.icon`): `What I Can Build` -> navigates with custom slide transition to `ServicesScreen`.
+    2. Secondary CTA (`OutlinedButton.icon`): `View Pricing & Packages` -> navigates with custom slide transition to `PricingSection`.
+  - Implemented responsive layout via `LayoutBuilder`: buttons stack vertically on mobile screens (`< 480px`) and sit side-by-side on tablet/desktop.
+  - Styled strictly in accordance with Option 1 Minimal & Editorial rules (using `AppTheme.actionBlue`, Space Grotesk / Inter typography, no emojis, no gradients).
+- **Desktop Navbar Audit:**
+  - Audited `ResponsiveNavbar`: confirmed that `NavigationSection` currently includes `home`, `about`, `skills`, `journey`, `projects`, `services`, `contact`, but does **not** have a direct `Pricing` link on the desktop navbar. Reported findings to user prior to any navbar edits.
+- **Verification:**
+  - Passed `flutter analyze` with 0 issues.
+  - Passed `flutter build web` in 40.1s.
+  - Hot-restarted Chrome session (`task-523`) in 905ms.
