@@ -37,6 +37,7 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
   final GlobalKey _journeyKey = GlobalKey();
   final GlobalKey _projectsKey = GlobalKey();
   final GlobalKey _servicesKey = GlobalKey();
+  final GlobalKey _pricingKey = GlobalKey();
   final GlobalKey _contactKey = GlobalKey();
 
   void _scrollToSection(NavigationSection section) {
@@ -59,6 +60,9 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
         break;
       case NavigationSection.services:
         targetKey = _servicesKey;
+        break;
+      case NavigationSection.pricing:
+        targetKey = _pricingKey;
         break;
       case NavigationSection.contact:
         targetKey = _contactKey;
@@ -99,7 +103,7 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
               controller: _scrollController,
               child: Column(
                 children: [
-                  const SizedBox(height: 48),
+                  const SizedBox(height: AppTheme.spaceSection),
 
                   // HERO SECTION
                   Container(
@@ -299,7 +303,7 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                     ),
                   ),
 
-                  const SizedBox(height: 56),
+                  const SizedBox(height: AppTheme.spaceSection),
 
                   // FEATURED PRODUCT SPOTLIGHT (SocialProX)
                   Container(
@@ -308,7 +312,7 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                     child: _buildFeaturedProjectCard(context, isDark),
                   ),
 
-                  const SizedBox(height: 36),
+                  const SizedBox(height: AppTheme.spaceSection),
 
                   // SERVICES CARD ("What I Can Build")
                   Container(
@@ -317,15 +321,16 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                     child: _buildServicesCard(context, isDark),
                   ),
 
-                  const SizedBox(height: 20),
+                  const SizedBox(height: AppTheme.spaceCardDesktop),
 
                   // PRICING CARD ("View Pricing & Packages")
                   Container(
+                    key: _pricingKey,
                     margin: const EdgeInsets.symmetric(horizontal: 20),
                     child: _buildPricingCard(context, isDark),
                   ),
 
-                  const SizedBox(height: 48),
+                  const SizedBox(height: AppTheme.spaceSection),
 
                   // ABOUT & ENGINEERING APPROACH SECTION
                   Container(
@@ -334,7 +339,7 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                     child: _buildAboutSection(context, isDark),
                   ),
 
-                  const SizedBox(height: 40),
+                  const SizedBox(height: AppTheme.spaceSection),
 
                   // VERIFIED METRICS & TECH STATS
                   Container(
@@ -361,12 +366,12 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                     ),
                   ),
 
-                  const SizedBox(height: 40),
+                  const SizedBox(height: AppTheme.spaceSection),
 
                   // CAREER TIMELINE SECTION
                   const CareerTimelineWidget(),
 
-                  const SizedBox(height: 40),
+                  const SizedBox(height: AppTheme.spaceSection),
 
                   // JOURNEY & ACHIEVEMENTS GALLERY SECTION
                   Container(
@@ -374,7 +379,7 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                     child: const ActivityGalleryWidget(),
                   ),
 
-                  const SizedBox(height: 36),
+                  const SizedBox(height: AppTheme.spaceSection),
 
                   // CLIENT TESTIMONIAL
                   Container(
@@ -382,7 +387,7 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                     child: _buildTestimonialCard(isDark),
                   ),
 
-                  const SizedBox(height: 48),
+                  const SizedBox(height: AppTheme.spaceSection),
 
                   // CONNECT / CONTACT SECTION
                   Container(
@@ -488,11 +493,11 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                     ),
                   ),
 
-                  const SizedBox(height: 56),
+                  const SizedBox(height: AppTheme.spaceSection),
 
                   // FOOTER WITH LEGAL LINKS
                   _buildFooter(context, isDark),
-                  const SizedBox(height: 36),
+                  const SizedBox(height: AppTheme.spaceSection),
                 ],
               ),
             ),

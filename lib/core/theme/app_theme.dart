@@ -21,6 +21,14 @@ class AppTheme {
   static const Color statusGreen = Color(0xFF10B981);
   static const Color whatsappGreen = Color(0xFF25D366);
 
+  // Standardized Spacing System
+  static const double spaceXs = 8.0;
+  static const double spaceSm = 12.0;
+  static const double spaceMd = 16.0;
+  static const double spaceCardMobile = 14.0;
+  static const double spaceCardDesktop = 20.0;
+  static const double spaceSection = 36.0; // Standard 36px between major sections
+
   // Gradients
   static const LinearGradient primaryGradient = LinearGradient(
     colors: [primaryBlue, secondaryPurple],

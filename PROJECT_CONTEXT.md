@@ -229,22 +229,26 @@ Configured globally in `AppTheme.darkTheme` and `AppTheme.lightTheme`:
   - Passed `flutter build web` in 40.1s.
   - Hot-restarted Chrome session (`task-523`) in 905ms.
 
-### [2026-11-30 - Home Section Reordering: Services & Pricing Block]
-**Services & Pricing Reordered Immediately Following Projects/SocialProX**
-- **Home Screen (`lib/features/home/presentation/screens/home_section.dart`):**
-  - Restructured the Home feed order so that the **Services & Pricing block** sits directly after `Featured Product Spotlight (SocialProX)` and before `About`, `Skills`, `Timeline`, and `Contact`:
-    1. Hero
-    2. Featured Product Spotlight (SocialProX)
-    3. **Development Services Card** with primary CTA: `What I Can Build` (`ServicesScreen`)
-    4. **Pricing Packages Card** with secondary CTA: `View Pricing & Packages` (`PricingSection`)
-    5. About & Engineering Approach
-    6. Verified Metrics & Stats
-    7. Career Timeline
-    8. Journey Gallery
-    9. Client Testimonial
-    10. Connect / Contact & Footer
-  - Kept strict Option 1 styling: solid `AppTheme.actionBlue` for Services CTA, 1.5px border outline for Pricing CTA, Space Grotesk / Inter typography, no emojis, no gradients.
+### [2026-11-30 - Home Header Modernization & Spacing Standardization]
+**Modern Sticky Header & Unified Spacing across Home Section**
+- **Modern Sticky Header (`lib/shared/widgets/responsive_navbar.dart`):**
+  - Left: "Sagar Borkar" title in bold Space Grotesk (20px), clicking smoothly scrolls to top of Home.
+  - Right: Theme mode toggle button AND 3-line hamburger menu button, **both always visible on mobile and desktop**.
+  - Desktop Center: Clean nav links (`About`, `Projects`, `Services`, `Pricing`, `Contact`) with interactive hover animation: a subtle accent underline that smoothly slides in on hover (200ms).
+  - Navigation sync: Added `pricing('Pricing')` to `NavigationSection` enum and wired `_pricingKey` on Home for direct smooth scrolling to Pricing card.
+  - Zero-lag scroll architecture: Sticky at top (68px height) with solid background (`AppTheme.deepDarkBackground` / `#FFFFFF`, no `BackdropFilter`). Uses `ValueNotifier<bool>` to detect scroll threshold (> 8px) to toggle 1px bottom border without rebuilding the page. Wrapped in `RepaintBoundary`.
+  - Entrance animation: Opacity and small slide-down entrance animation (350ms) on initial load; theme toggle button icon rotates & fades (200ms). All animation controllers properly disposed.
+  - Mobile Drawer: 3-line hamburger button reliably opens drawer with all pages (`Pricing`, `Services`, `Skills`, `Privacy`, `Terms`).
+- **Standardized Spacing System (`lib/core/theme/app_theme.dart` & `lib/features/home/presentation/screens/home_section.dart`):**
+  - Added centralized spacing constants in `AppTheme`:
+    - `spaceXs = 8.0`
+    - `spaceSm = 12.0`
+    - `spaceMd = 16.0`
+    - `spaceCardMobile = 14.0`
+    - `spaceCardDesktop = 20.0`
+    - `spaceSection = 36.0`
+  - Replaced arbitrary gap heights (48px, 56px, 40px, etc.) throughout `home_section.dart` with `AppTheme.spaceSection` (36px) between major sections, and `AppTheme.spaceCardDesktop` (20px) between adjacent cards.
+  - Removed empty spacing artifacts.
 - **Verification:**
   - Passed `flutter analyze` with 0 issues.
-  - Passed `flutter build web` in 66.5s.
-  - Hot-restarted Chrome session (`task-523`) in 1,287ms.
+  - Passed `flutter build web`.

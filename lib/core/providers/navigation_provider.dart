@@ -7,6 +7,7 @@ enum NavigationSection {
   journey('Journey'),
   projects('Projects'),
   services('Services'),
+  pricing('Pricing'),
   contact('Contact');
 
   final String label;
