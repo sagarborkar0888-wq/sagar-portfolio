@@ -228,3 +228,23 @@ Configured globally in `AppTheme.darkTheme` and `AppTheme.lightTheme`:
   - Passed `flutter analyze` with 0 issues.
   - Passed `flutter build web` in 40.1s.
   - Hot-restarted Chrome session (`task-523`) in 905ms.
+
+### [2026-11-30 - Home Section Reordering: Services & Pricing Block]
+**Services & Pricing Reordered Immediately Following Projects/SocialProX**
+- **Home Screen (`lib/features/home/presentation/screens/home_section.dart`):**
+  - Restructured the Home feed order so that the **Services & Pricing block** sits directly after `Featured Product Spotlight (SocialProX)` and before `About`, `Skills`, `Timeline`, and `Contact`:
+    1. Hero
+    2. Featured Product Spotlight (SocialProX)
+    3. **Development Services Card** with primary CTA: `What I Can Build` (`ServicesScreen`)
+    4. **Pricing Packages Card** with secondary CTA: `View Pricing & Packages` (`PricingSection`)
+    5. About & Engineering Approach
+    6. Verified Metrics & Stats
+    7. Career Timeline
+    8. Journey Gallery
+    9. Client Testimonial
+    10. Connect / Contact & Footer
+  - Kept strict Option 1 styling: solid `AppTheme.actionBlue` for Services CTA, 1.5px border outline for Pricing CTA, Space Grotesk / Inter typography, no emojis, no gradients.
+- **Verification:**
+  - Passed `flutter analyze` with 0 issues.
+  - Passed `flutter build web` in 66.5s.
+  - Hot-restarted Chrome session (`task-523`) in 1,287ms.
