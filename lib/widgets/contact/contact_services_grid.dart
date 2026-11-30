@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
 
 class ContactServicesGrid extends StatelessWidget {
   final bool isDark;
@@ -7,7 +8,7 @@ class ContactServicesGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
     final subTextColor = isDark ? Colors.white60 : const Color(0xFF475569);
 
     final services = [
@@ -42,7 +43,7 @@ class ContactServicesGrid extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF0F111A) : Colors.white,
+        color: isDark ? AppTheme.darkCardSurface : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: isDark

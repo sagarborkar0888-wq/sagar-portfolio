@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
 
 class ContactInfoCard extends StatelessWidget {
   final bool isDark;
@@ -12,13 +13,13 @@ class ContactInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF0F111A) : Colors.white,
+        color: isDark ? AppTheme.darkCardSurface : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: isDark
@@ -83,7 +84,7 @@ class ContactInfoCard extends StatelessWidget {
     required String value,
     VoidCallback? onTap,
   }) {
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
     final subTextColor = isDark ? Colors.white54 : const Color(0xFF64748B);
 
     final child = Container(
@@ -108,7 +109,7 @@ class ContactInfoCard extends StatelessWidget {
               color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(icon, color: const Color(0xFF2563EB), size: 16),
+            child: Icon(icon, color: AppTheme.actionBlue, size: 16),
           ),
           const SizedBox(width: 10),
           Flexible(
@@ -131,7 +132,7 @@ class ContactInfoCard extends StatelessWidget {
                     color: onTap != null
                         ? (isDark
                               ? const Color(0xFF93C5FD)
-                              : const Color(0xFF2563EB))
+                              : AppTheme.actionBlue)
                         : textColor,
                     fontSize: 12.5,
                     fontWeight: FontWeight.w600,

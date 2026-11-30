@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../helpers/ui_helper.dart';
 import '../../screens/contact_section.dart';
+import '../../core/theme/app_theme.dart';
 
 class ServiceCtaSection extends StatelessWidget {
   const ServiceCtaSection({super.key});
@@ -8,7 +9,7 @@ class ServiceCtaSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
     final subTextColor = isDark ? Colors.white70 : const Color(0xFF475569);
 
     return Container(
@@ -19,7 +20,7 @@ class ServiceCtaSection extends StatelessWidget {
           colors: isDark
               ? [
                   const Color(0xFF1E1B4B).withValues(alpha: 0.6),
-                  const Color(0xFF0F172A).withValues(alpha: 0.8),
+                  AppTheme.lightTextPrimary.withValues(alpha: 0.8),
                 ]
               : [const Color(0xFFEFF6FF), const Color(0xFFF3E8FF)],
           begin: Alignment.topLeft,
@@ -63,15 +64,7 @@ class ServiceCtaSection extends StatelessWidget {
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF25D366),
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 12,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  backgroundColor: AppTheme.whatsappGreen,
                 ),
               ),
               OutlinedButton.icon(
@@ -87,18 +80,6 @@ class ServiceCtaSection extends StatelessWidget {
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     color: textColor,
-                  ),
-                ),
-                style: OutlinedButton.styleFrom(
-                  side: BorderSide(
-                    color: isDark ? Colors.white30 : Colors.black26,
-                  ),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 12,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
               ),

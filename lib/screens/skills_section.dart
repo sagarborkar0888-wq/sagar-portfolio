@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/theme/app_theme.dart';
 import '../helpers/ui_helper.dart';
 
 class SkillsSection extends StatefulWidget {
@@ -31,20 +32,42 @@ class _SkillsSectionState extends State<SkillsSection> {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bgColor = isDark ? AppTheme.darkBackground : const Color(0xFFF8FAFC);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
+    final subTextColor = isDark ? Colors.grey : const Color(0xFF64748B);
+    final cardBg = isDark ? AppTheme.darkSurface : Colors.white;
+    final cardBorder = isDark
+        ? Colors.white.withValues(alpha: 0.08)
+        : Colors.black.withValues(alpha: 0.08);
 
     return Scaffold(
-      appBar: AppBar(title: const Text("Skills 🚀"), centerTitle: true),
+      backgroundColor: bgColor,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        foregroundColor: textColor,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        title: const Text("Skills 🚀", style: TextStyle(fontWeight: FontWeight.bold)),
+        centerTitle: true,
+      ),
 
       body: Stack(
         children: [
-          /// 🔥 BACKGROUND GRADIENT (FUTURE LOOK)
+          /// 🔥 BACKGROUND GRADIENT (THEME ADAPTIVE)
           Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Colors.black, Colors.black87],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+            decoration: BoxDecoration(
+              gradient: isDark
+                  ? AppTheme.backgroundGradient
+                  : const LinearGradient(
+                      colors: [
+                        Color(0xFFF8FAFC),
+                        Color(0xFFEFF6FF),
+                        Color(0xFFF1F5F9),
+                      ],
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                    ),
             ),
           ),
 
@@ -56,18 +79,22 @@ class _SkillsSectionState extends State<SkillsSection> {
               children: [
                 /// 🔥 HEADER
                 UiHelper.fadeSlideSection(
-                  child: const Text(
+                  child: Text(
                     "My Skills 💡",
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: textColor,
+                    ),
                   ),
                 ),
 
                 UiHelper.verticalSpace(8),
 
                 UiHelper.fadeSlideSection(
-                  child: const Text(
+                  child: Text(
                     "Building scalable apps with modern technologies.",
-                    style: TextStyle(color: Colors.grey),
+                    style: TextStyle(color: subTextColor),
                   ),
                 ),
 
@@ -123,12 +150,14 @@ class _SkillsSectionState extends State<SkillsSection> {
                       child: Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: Colors.white10,
+                          color: cardBg,
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Colors.white24),
+                          border: Border.all(color: cardBorder),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.blue.withValues(alpha: 0.15),
+                              color: isDark
+                                  ? AppTheme.primaryBlue.withValues(alpha: 0.15)
+                                  : Colors.black.withValues(alpha: 0.04),
                               blurRadius: 15,
                             ),
                           ],
@@ -143,16 +172,17 @@ class _SkillsSectionState extends State<SkillsSection> {
                               children: [
                                 Text(
                                   skill['name'],
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 17,
                                     fontWeight: FontWeight.bold,
+                                    color: textColor,
                                   ),
                                 ),
 
                                 Text(
                                   "${(skill['percent'] * 100).toInt()}%",
                                   style: const TextStyle(
-                                    color: Colors.blueAccent,
+                                    color: AppTheme.primaryBlue,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -168,12 +198,18 @@ class _SkillsSectionState extends State<SkillsSection> {
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: Colors.blue.withValues(alpha: 0.2),
+                                color: AppTheme.primaryBlue.withValues(
+                                  alpha: isDark ? 0.2 : 0.1,
+                                ),
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Text(
                                 skill['category'],
-                                style: const TextStyle(fontSize: 10),
+                                style: const TextStyle(
+                                  fontSize: 10,
+                                  color: AppTheme.primaryBlue,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
 
@@ -199,26 +235,35 @@ class _SkillsSectionState extends State<SkillsSection> {
                   child: Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: Colors.white10,
+                      color: cardBg,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: Colors.white24),
+                      border: Border.all(color: cardBorder),
+                      boxShadow: [
+                        BoxShadow(
+                          color: isDark
+                              ? Colors.black.withValues(alpha: 0.4)
+                              : Colors.black.withValues(alpha: 0.04),
+                          blurRadius: 15,
+                        ),
+                      ],
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           "🚀 Work With Me",
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
+                            color: textColor,
                           ),
                         ),
 
                         UiHelper.verticalSpace(10),
 
-                        const Text(
+                        Text(
                           "I build high-performance Flutter apps with clean UI, smooth animations, and scalable architecture.",
-                          style: TextStyle(height: 1.4),
+                          style: TextStyle(height: 1.4, color: subTextColor),
                         ),
 
                         UiHelper.verticalSpace(15),

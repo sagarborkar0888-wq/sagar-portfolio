@@ -223,23 +223,23 @@ class _AboutSectionState extends State<AboutSection> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
             decoration: BoxDecoration(
-              color: const Color(0xFF10B981).withValues(alpha: 0.12),
+              color: AppTheme.statusGreen.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFF10B981).withValues(alpha: 0.3),
+                color: AppTheme.statusGreen.withValues(alpha: 0.3),
               ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: const [
-                Icon(Icons.circle, size: 7, color: Color(0xFF10B981)),
+                Icon(Icons.circle, size: 7, color: AppTheme.statusGreen),
                 SizedBox(width: 6),
                 Text(
                   'Available for Freelance & Collaborations',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF10B981),
+                    color: AppTheme.statusGreen,
                   ),
                 ),
               ],
@@ -791,13 +791,6 @@ class _AboutSectionState extends State<AboutSection> {
             },
             icon: const Icon(Icons.arrow_forward_rounded, size: 15),
             label: const Text('Explore Projects'),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: AppTheme.primaryBlue,
-              side: const BorderSide(color: AppTheme.primaryBlue),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
           ),
         ],
       ),

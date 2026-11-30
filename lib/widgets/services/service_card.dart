@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
 
 class ServiceCard extends StatelessWidget {
   final IconData icon;
@@ -15,13 +16,13 @@ class ServiceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
     final subTextColor = isDark ? Colors.white70 : const Color(0xFF475569);
 
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF0F111A) : Colors.white,
+        color: isDark ? AppTheme.darkCardSurface : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: isDark
@@ -47,7 +48,7 @@ class ServiceCard extends StatelessWidget {
               color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, color: const Color(0xFF2563EB), size: 22),
+            child: Icon(icon, color: AppTheme.actionBlue, size: 22),
           ),
           const SizedBox(width: 14),
           Expanded(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
 
 class ContactHero extends StatelessWidget {
   final bool isDark;
@@ -7,7 +8,7 @@ class ContactHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
     final subTextColor = isDark ? Colors.white70 : const Color(0xFF475569);
     final screenWidth = MediaQuery.of(context).size.width;
     final isMobile = screenWidth < 650;
@@ -56,16 +57,16 @@ class ContactHero extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
           decoration: BoxDecoration(
-            color: const Color(0xFF10B981).withValues(alpha: 0.12),
+            color: AppTheme.statusGreen.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: const Color(0xFF10B981).withValues(alpha: 0.3),
+              color: AppTheme.statusGreen.withValues(alpha: 0.3),
             ),
           ),
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.circle, color: Color(0xFF10B981), size: 9),
+              Icon(Icons.circle, color: AppTheme.statusGreen, size: 9),
               SizedBox(width: 6),
               Text(
                 "Available for Freelance & Collaboration",

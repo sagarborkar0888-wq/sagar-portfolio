@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
 
 class ContactActionBar extends StatelessWidget {
   final bool isDark;
@@ -12,7 +13,7 @@ class ContactActionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
 
     final actions = [
       {
@@ -84,7 +85,7 @@ class ContactActionBar extends StatelessWidget {
               children: [
                 Icon(
                   act["icon"] as IconData,
-                  color: const Color(0xFF2563EB),
+                  color: AppTheme.actionBlue,
                   size: 15,
                 ),
                 const SizedBox(width: 6),

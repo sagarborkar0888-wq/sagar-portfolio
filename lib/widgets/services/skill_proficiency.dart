@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../helpers/ui_helper.dart';
+import '../../core/theme/app_theme.dart';
 
 class SkillProficiencyCard extends StatelessWidget {
   const SkillProficiencyCard({super.key});
@@ -7,7 +8,7 @@ class SkillProficiencyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
     final subTextColor = isDark ? Colors.white70 : const Color(0xFF475569);
 
     final stats = [
@@ -20,7 +21,7 @@ class SkillProficiencyCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF0F111A) : Colors.white,
+        color: isDark ? AppTheme.darkCardSurface : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: isDark
@@ -71,7 +72,7 @@ class SkillProficiencyCard extends StatelessWidget {
                       Text(
                         "${(percent * 100).toInt()}%",
                         style: const TextStyle(
-                          color: Color(0xFF2563EB),
+                          color: AppTheme.actionBlue,
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
                         ),

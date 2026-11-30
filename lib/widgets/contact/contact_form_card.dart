@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
 
 class ContactFormCard extends StatelessWidget {
   final bool isDark;
@@ -22,8 +23,8 @@ class ContactFormCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cardBg = isDark ? const Color(0xFF131622) : Colors.white;
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final cardBg = isDark ? AppTheme.darkFormSurface : Colors.white;
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
     final subTextColor = isDark ? Colors.white60 : const Color(0xFF475569);
 
     return Container(
@@ -54,7 +55,7 @@ class ContactFormCard extends StatelessWidget {
               children: [
                 const Icon(
                   Icons.rocket_launch,
-                  color: Color(0xFF2563EB),
+                  color: AppTheme.actionBlue,
                   size: 22,
                 ),
                 const SizedBox(width: 8),
@@ -141,13 +142,7 @@ class ContactFormCard extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: isSubmitting ? null : onSubmit,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF25D366),
-                  foregroundColor: Colors.white,
-                  elevation: 4,
-                  shadowColor: const Color(0xFF25D366).withValues(alpha: 0.3),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
+                  backgroundColor: AppTheme.whatsappGreen,
                 ),
                 child: isSubmitting
                     ? const SizedBox(
@@ -224,7 +219,7 @@ class ContactFormCard extends StatelessWidget {
     return InputDecoration(
       hintText: hintText,
       hintStyle: TextStyle(color: subTextColor, fontSize: 13),
-      prefixIcon: Icon(icon, color: const Color(0xFF2563EB), size: 18),
+      prefixIcon: Icon(icon, color: AppTheme.actionBlue, size: 18),
       filled: true,
       fillColor: isDark
           ? Colors.white.withValues(alpha: 0.05)

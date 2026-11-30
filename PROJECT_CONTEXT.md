@@ -1,0 +1,141 @@
+# Project Context & Developer Reference Guide
+
+> **MANDATORY RULE FOR FUTURE TASKS:**  
+> **Always read this `PROJECT_CONTEXT.md` file FIRST before starting any task, rather than scanning the entire codebase.**  
+> After making any code changes, immediately update the relevant sections of this document and add a new entry to the **Changelog**.
+
+---
+
+## 1. Website Overview
+- **Owner / Developer:** Sagar Borkar
+- **Brand / Platform:** Sagar Borkar Tech & Portfolio / Creator of SocialProX & MockTestProX
+- **Purpose:** Personal developer portfolio and freelance services platform showcasing cross-platform mobile and web applications, real-time products, development workflow, service packages, dynamic cost estimation, and direct client inquiry pipelines (WhatsApp & email).
+- **Core Technology Stack:**
+  - **Framework:** Flutter (Web-targeted, responsive across desktop, tablet, and mobile)
+  - **Language:** Dart (SDK ^3.8.1, sound null-safety)
+  - **Design System:** Material 3 (`useMaterial3: true`)
+  - **State Management:** `flutter_riverpod: ^2.5.1` (`themeModeProvider`, `activeSectionProvider`)
+  - **Key Packages:** `cached_network_image`, `url_launcher`, `visibility_detector`
+- **Navigation Architecture:**
+  - **Dual-Layer Navigation:**
+    1. **Single-Page Scrolling (Home):** Desktop `ResponsiveNavbar` links scroll smoothly to section `GlobalKey`s (`_homeKey`, `_aboutKey`, `_skillsKey`, `_journeyKey`, `_projectsKey`, `_servicesKey`, `_contactKey`) using `Scrollable.ensureVisible`.
+    2. **Multi-Screen Slide Transitions:** Hero CTA buttons, drawer navigation links, and cross-section CTA buttons push dedicated deep-dive screens (`AboutSection`, `ProjectsSection`, `ServicesScreen`, `PricingSection`, `SkillsSection`, `ContactSection`, `PrivacyPolicyScreen`, `TermsConditionsScreen`) using `UiHelper.navigateWithSlideTransition(context, ScreenWidget)`.
+
+---
+
+## 2. Screens & Navigation Directory
+
+| Screen Name | File Path | Purpose | How Reached |
+| :--- | :--- | :--- | :--- |
+| **HomeSection** | `lib/screens/home_section.dart` | Main single-page portfolio feed with hero greeting, animated role title, quick navigation CTA column, section summaries, career timeline, achievements gallery, client feedback, and floating contact FABs. | Initial application launch (`home: const HomeSection()` in `lib/app.dart`). |
+| **AboutSection** | `lib/screens/about_section.dart` | Deep-dive autobiography, developer philosophy, mission statement, core capabilities, tech stack badges, "Beyond Code" hobbies, and SocialProX spotlight card. | Slide transition from Home hero button ("🚀 About Me") or Drawer menu item ("About Me"). |
+| **SkillsSection** | `lib/screens/skills_section.dart` | Interactive category-filtered skills showcase (All, Frontend, Backend, Tools) with animated percentage progress bars and direct WhatsApp project inquiry CTA buttons. Fully theme-adaptive (light & dark). | Slide transition from Drawer menu item ("Skills"). |
+| **ProjectsSection** | `lib/screens/projects_section.dart` | Real-world applications catalog (SocialProX, MockTestProX, Portfolio) with details modal dialogs, technology tags, live status indicators, Google Play Store links, and GitHub links. | Slide transition from Home hero button ("🚀 View Projects"), Drawer menu item ("Projects"), or About screen CTA. |
+| **ServicesScreen** | `lib/screens/services_screen.dart` | Comprehensive services breakdown (Mobile App Dev, UI/UX Design, Optimization & Maintenance, Launch & Deployment), workflow process, capability chips, and consultation CTA. | Slide transition from Home hero button ("⚡ What I Can Build"), Drawer menu item ("Features"), or Contact services links. |
+| **PricingSection** | `lib/screens/pricing_section.dart` | Transparent pricing packages (Starter, Standard, Advanced, Custom Enterprise), interactive dynamic cost estimator with screen selectors, deliverables checklist, and WhatsApp inquiry quote builder. | Slide transition from Home hero button ("💼 Pricing & Services") or Drawer menu item ("Pricing"). |
+| **ContactSection** | `lib/screens/contact_section.dart` | Dedicated inquiry hub with validated project inquiry form (prepares formatted message and launches WhatsApp), direct contact channels, availability card, and workflow steps. | Slide transition from Home hero button ("📩 Contact Me"), Drawer menu item ("Contact Us"), or Services CTA. |
+| **PrivacyPolicyScreen** | `lib/screens/privacy_policy_screen.dart` | 10-section legal compliance document detailing user privacy, data collection, cookies, third-party integrations, and user rights. | Slide transition from Home hero legal chip ("🔐 Privacy") or Drawer legal link ("Privacy Policy 🔒"). |
+| **TermsConditionsScreen** | `lib/screens/terms_conditions_screen.dart` | 5-section legal terms document detailing terms of use, intellectual property, service limits, disclaimer, and standardized social action buttons. | Slide transition from Home hero legal chip ("📜 Terms") or Drawer legal link ("Terms & Conditions 📜"). |
+
+---
+
+## 3. Design System & Theme (`AppTheme`)
+
+Defined centrally in `lib/core/theme/app_theme.dart`.
+
+### Color Palette Constants
+
+| Constant Name | Hex Value | Primary Role |
+| :--- | :--- | :--- |
+| `AppTheme.primaryBlue` | `#3B82F6` | Core brand color, primary highlights, gradient start, default primary buttons |
+| `AppTheme.secondaryPurple` | `#8B5CF6` | Secondary accent, gradient end, glow borders |
+| `AppTheme.accentCyan` | `#06B6D4` | Accent highlight color |
+| `AppTheme.accentPink` | `#EC4899` | Secondary accent highlight |
+| `AppTheme.actionBlue` | `#2563EB` | High-contrast interactive blue for links, action icons, and primary action buttons |
+| `AppTheme.darkBackground` | `#0F0F12` | Standard dark theme scaffold background |
+| `AppTheme.deepDarkBackground` | `#090A0F` | Deep dark scaffold background for dedicated detail and legal screens |
+| `AppTheme.darkSurface` | `#18181B` | Standard dark theme card and container surface |
+| `AppTheme.darkCard` | `#27272A` | Elevated dark card surface |
+| `AppTheme.darkCardSurface` | `#0F111A` | Dedicated card surface in contact and services widgets |
+| `AppTheme.darkFormSurface` | `#131622` | Surface color for inputs and contact form container |
+| `AppTheme.lightTextPrimary` | `#0F172A` | Primary high-contrast text color for light theme mode |
+| `AppTheme.statusGreen` | `#10B981` | Status indicators (e.g. "Available for projects" pulse dot) |
+| `AppTheme.whatsappGreen` | `#25D366` | Official WhatsApp brand color for WhatsApp CTA buttons |
+
+### Gradients
+- `AppTheme.primaryGradient`: Linear gradient from `primaryBlue` (`#3B82F6`) to `secondaryPurple` (`#8B5CF6`).
+- `AppTheme.backgroundGradient`: Linear gradient from `#0F0F12` through `#18181C` to `#09090B`.
+
+### Typography
+- **Font Family:** Default Flutter Material 3 system font (Roboto on Android/Web).
+- **Scale:**
+  - Headlines: 36px (Large), 28px (Medium / Screen headers), 20–22px (Section titles).
+  - Cards & Badges: 16–18px (Card titles), 14px (Body text, input labels), 10–12px (Tags, chips, and timestamps).
+
+### Button Themes (`ThemeData`)
+Configured globally in `AppTheme.darkTheme` and `AppTheme.lightTheme`:
+- **ElevatedButton:** 
+  - Shape: `RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))`
+  - Elevation: `4`
+  - Padding: `EdgeInsets.symmetric(horizontal: 20, vertical: 12)`
+  - Typography: `FontWeight.bold, fontSize: 14`
+- **OutlinedButton:**
+  - Shape: `RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))`
+  - Border: `BorderSide(color: AppTheme.primaryBlue)`
+  - Padding: `EdgeInsets.symmetric(horizontal: 20, vertical: 12)`
+  - Typography: `FontWeight.bold, fontSize: 14`
+
+---
+
+## 4. Shared Widgets and Helpers
+
+| Component | File Path | Description |
+| :--- | :--- | :--- |
+| **UiHelper** | `lib/helpers/ui_helper.dart` | Global static utility library providing: <br>• `navigateWithSlideTransition()`: Smooth slide-and-fade page route transition.<br>• `socialButton()`: Gradient container button with icon and URL launcher.<br>• `premiumButton()`: Full-width gradient card button for hero navigation.<br>• `glowButton()`: High-visibility glowing CTA button.<br>• `chipButton()`: Rounded toggleable filter chip.<br>• `animatedCard()`: Hoverable scaling animation container.<br>• `animatedProgressBar()`: Smooth animated loading/progress bar.<br>• `scrollAnimation()` / `fadeSlideSection()`: Visibility-triggered entrance animations.<br>• `showSnackbar()` & `launchUrlLink()`: URL launching and toast notifications. |
+| **ResponsiveNavbar** | `lib/widgets/responsive_navbar.dart` | Top navigation bar adapting between desktop horizontal links and mobile hamburger menu, including brand logo and Light/Dark mode switcher. |
+| **ScrollProgressIndicator** | `lib/widgets/scroll_progress_indicator.dart` | Vertical glowing progress line pinned to screen edge tracking user scroll position. |
+| **BackToTopButton** | `lib/widgets/back_to_top_button.dart` | Floating button that animates in after scrolling down and smoothly scrolls back to top on tap. |
+| **ActivityGalleryWidget** | `lib/widgets/activity_gallery.dart` | Interactive photo and achievement gallery with category filters and full-screen lightbox modal. |
+| **CareerTimelineWidget** | `lib/widgets/career_timeline.dart` | Vertical visual timeline displaying milestones, education, and career achievements. |
+| **RotatingRoleWidget** | `lib/widgets/animated_typing_role.dart` | Animated cycling text widget displaying developer roles with smooth fade transitions. |
+| **AnimatedStatCounterGrid** | `lib/widgets/animated_stat_counter.dart` | Metric counters (years experience, apps built, code commits) that count up smoothly upon entering view. |
+| **LegalSectionCard** | `lib/widgets/legal/legal_section_card.dart` | Standardized numbered card for legal terms and privacy policy clauses. |
+| **Services Widgets** | `lib/widgets/services/*` | Modular cards including `ServiceHero`, `ServiceCard`, `WhyWorkWithMeCard`, `WorkProcessCard`, `CapabilityChipsCard`, `SkillProficiencyCard`, and `ServiceCtaSection`. |
+| **Contact Widgets** | `lib/widgets/contact/*` | Modular components including `ContactHero`, `ContactInfoCard`, `ContactServicesGrid`, `ContactFeaturedProjectCard`, `ContactAvailabilityCard`, `ContactWorkflowCard`, `ContactFormCard`, `ContactPrimaryCta`, and `ContactActionBar`. |
+
+---
+
+## 5. Reserved / Unused Files (Do NOT Delete)
+
+| File Path | Status | Reason Kept |
+| :--- | :--- | :--- |
+| `lib/screens/footer_section.dart` | Reserved | Placeholder file reserved for future extracted standalone website footer component. |
+| `lib/widgets/journey_achievements_section.dart` | Reserved | Alternate standalone implementation of the achievements gallery kept for reference or modular reuse. |
+| `lib/widgets/role_badges.dart` | Reserved | Standalone badge component kept for future user profile and skill tag expansions. |
+
+---
+
+## 6. Changelog
+
+### [2026-11-30]
+**Standardized Colors, Theme Button Styles, Theme-Adaptive Skills, and Unified Social Actions**
+- **Core Theme (`lib/core/theme/app_theme.dart`):**
+  - Added 7 semantic and brand constants: `actionBlue` (`#2563EB`), `deepDarkBackground` (`#090A0F`), `darkCardSurface` (`#0F111A`), `darkFormSurface` (`#131622`), `lightTextPrimary` (`#0F172A`), `statusGreen` (`#10B981`), `whatsappGreen` (`#25D366`).
+  - Added global `elevatedButtonTheme` and `outlinedButtonTheme` in both `darkTheme` and `lightTheme` with `borderRadius: BorderRadius.circular(12)`, standardized 20x12 padding, elevation 4, and bold text.
+- **Codebase Color Replacements:**
+  - Replaced all occurrences of hardcoded hex values (`#2563EB`, `#090A0F`, `#0F111A`, `#131622`, `#0F172A`, `#10B981`, `#25D366`) with `AppTheme` constants across 22+ screen and widget files.
+- **Skills Screen (`lib/screens/skills_section.dart`):**
+  - Updated to fully adapt to system/selected theme mode (light & dark).
+  - Replaced hardcoded black background gradient with `AppTheme.backgroundGradient` (dark) and light gradient (light).
+  - Updated skill cards, tags, text, and containers to dynamically use `AppTheme.darkSurface` / `Colors.white` and `AppTheme.lightTextPrimary`.
+- **Button Styles Cleanup:**
+  - Removed redundant inline `style: ElevatedButton.styleFrom` and `style: OutlinedButton.styleFrom` shapes (radius 10/12), padding, and colors across `privacy_policy_screen.dart`, `terms_conditions_screen.dart`, `projects_section.dart`, `about_section.dart`, `pricing_section.dart`, `service_cta.dart`, `contact_primary_cta.dart`, and `contact_form_card.dart`.
+- **Terms & Conditions Screen (`lib/screens/terms_conditions_screen.dart`):**
+  - Replaced custom `_socialChip` implementation with standardized `UiHelper.socialButton` matching the rest of the application.
+  - Removed duplicate `_socialChip` helper method.
+- **Preserved Files Verified:**
+  - Confirmed `footer_section.dart`, `journey_achievements_section.dart`, and `role_badges.dart` remain unmodified and intact.
+- **Repository & Git:**
+  - Updated `.gitignore` to explicitly exclude Python helper scripts (`*.py`) and `build/`.
+- **Documentation:**
+  - Generated `PROJECT_CONTEXT.md` to serve as the required single source of truth for all future tasks.

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
 
 class WhyWorkWithMeCard extends StatelessWidget {
   const WhyWorkWithMeCard({super.key});
@@ -6,7 +7,7 @@ class WhyWorkWithMeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
 
     final points = [
       {"icon": Icons.bolt, "text": "Fast & reliable delivery"},
@@ -22,7 +23,7 @@ class WhyWorkWithMeCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF0F111A) : Colors.white,
+        color: isDark ? AppTheme.darkCardSurface : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: isDark
@@ -59,7 +60,7 @@ class WhyWorkWithMeCard extends StatelessWidget {
                 children: [
                   Icon(
                     p["icon"] as IconData,
-                    color: const Color(0xFF2563EB),
+                    color: AppTheme.actionBlue,
                     size: 18,
                   ),
                   const SizedBox(width: 10),

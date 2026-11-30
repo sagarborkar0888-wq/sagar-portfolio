@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
 
 class ContactWorkflowCard extends StatelessWidget {
   final bool isDark;
@@ -7,7 +8,7 @@ class ContactWorkflowCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
 
     final steps = [
       {"num": "01", "title": "Tell Me Your Idea"},
@@ -21,7 +22,7 @@ class ContactWorkflowCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF0F111A) : Colors.white,
+        color: isDark ? AppTheme.darkCardSurface : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: isDark
@@ -82,7 +83,7 @@ class ContactWorkflowCard extends StatelessWidget {
                           Text(
                             step["num"]!,
                             style: const TextStyle(
-                              color: Color(0xFF2563EB),
+                              color: AppTheme.actionBlue,
                               fontWeight: FontWeight.bold,
                               fontSize: 11,
                             ),

@@ -1,6 +1,7 @@
 # Miscellaneous
 *.class
 *.log
+*.py
 *.pyc
 *.swp
 .DS_Store
@@ -14,6 +15,7 @@ migrate_working_dir/
 scratch/
 node_modules/
 flutter/
+build/
 
 
 

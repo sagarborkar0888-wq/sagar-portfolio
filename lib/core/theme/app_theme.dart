@@ -11,6 +11,15 @@ class AppTheme {
   static const Color accentCyan = Color(0xFF06B6D4);
   static const Color accentPink = Color(0xFFEC4899);
 
+  // Constants replacing hardcoded colors
+  static const Color actionBlue = Color(0xFF2563EB);
+  static const Color deepDarkBackground = Color(0xFF090A0F);
+  static const Color darkCardSurface = Color(0xFF0F111A);
+  static const Color darkFormSurface = Color(0xFF131622);
+  static const Color lightTextPrimary = Color(0xFF0F172A);
+  static const Color statusGreen = Color(0xFF10B981);
+  static const Color whatsappGreen = Color(0xFF25D366);
+
   // Gradients
   static const LinearGradient primaryGradient = LinearGradient(
     colors: [primaryBlue, secondaryPurple],
@@ -45,6 +54,29 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primaryBlue,
+          foregroundColor: Colors.white,
+          elevation: 4,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Colors.white,
+          side: const BorderSide(color: primaryBlue),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
         ),
       ),
       textTheme: const TextTheme(
@@ -84,6 +116,29 @@ class AppTheme {
         backgroundColor: Colors.transparent,
         foregroundColor: Colors.black,
         elevation: 0,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primaryBlue,
+          foregroundColor: Colors.white,
+          elevation: 4,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: primaryBlue,
+          side: const BorderSide(color: primaryBlue),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+        ),
       ),
     );
   }

@@ -11,6 +11,7 @@ import '../widgets/contact/contact_primary_cta.dart';
 import '../widgets/contact/contact_services_grid.dart';
 import '../widgets/contact/contact_workflow_card.dart';
 import '../widgets/scroll_progress_indicator.dart';
+import '../core/theme/app_theme.dart';
 
 class ContactSection extends StatefulWidget {
   const ContactSection({super.key});
@@ -85,8 +86,8 @@ Sent from Portfolio App 🚀
   Widget build(BuildContext context) {
     super.build(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bgColor = isDark ? const Color(0xFF090A0F) : const Color(0xFFF8FAFC);
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final bgColor = isDark ? AppTheme.deepDarkBackground : const Color(0xFFF8FAFC);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
 
     return Scaffold(
       backgroundColor: bgColor,

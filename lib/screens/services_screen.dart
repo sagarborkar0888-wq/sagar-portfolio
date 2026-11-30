@@ -7,6 +7,7 @@ import '../widgets/services/service_hero.dart';
 import '../widgets/services/skill_proficiency.dart';
 import '../widgets/services/why_work_with_me.dart';
 import '../widgets/services/work_process_card.dart';
+import '../core/theme/app_theme.dart';
 
 class ServicesScreen extends StatefulWidget {
   const ServicesScreen({super.key});
@@ -27,8 +28,8 @@ class _ServicesScreenState extends State<ServicesScreen> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bgColor = isDark ? const Color(0xFF090A0F) : const Color(0xFFF8FAFC);
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final bgColor = isDark ? AppTheme.deepDarkBackground : const Color(0xFFF8FAFC);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
 
     return Scaffold(
       backgroundColor: bgColor,

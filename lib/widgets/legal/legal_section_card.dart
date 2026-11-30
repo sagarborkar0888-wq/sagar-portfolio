@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
 
 class LegalSectionCard extends StatelessWidget {
   final String number;
@@ -17,14 +18,14 @@ class LegalSectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
     final subTextColor = isDark ? Colors.white70 : const Color(0xFF475569);
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF0F111A) : Colors.white,
+        color: isDark ? AppTheme.darkCardSurface : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: isDark
@@ -55,7 +56,7 @@ class LegalSectionCard extends StatelessWidget {
                 child: Text(
                   number,
                   style: const TextStyle(
-                    color: Color(0xFF2563EB),
+                    color: AppTheme.actionBlue,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
@@ -63,7 +64,7 @@ class LegalSectionCard extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               if (icon != null) ...[
-                Icon(icon, color: const Color(0xFF2563EB), size: 18),
+                Icon(icon, color: AppTheme.actionBlue, size: 18),
                 const SizedBox(width: 8),
               ],
               Expanded(
@@ -89,7 +90,7 @@ class LegalSectionCard extends StatelessWidget {
                   Text(
                     "• ",
                     style: TextStyle(
-                      color: const Color(0xFF2563EB),
+                      color: AppTheme.actionBlue,
                       fontWeight: FontWeight.bold,
                       fontSize: 14,
                     ),

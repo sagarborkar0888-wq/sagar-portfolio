@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../helpers/ui_helper.dart';
 import '../widgets/legal/legal_section_card.dart';
 import '../widgets/scroll_progress_indicator.dart';
+import '../core/theme/app_theme.dart';
 
 class PrivacyPolicyScreen extends StatefulWidget {
   const PrivacyPolicyScreen({super.key});
@@ -128,8 +129,8 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bgColor = isDark ? const Color(0xFF090A0F) : const Color(0xFFF8FAFC);
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final bgColor = isDark ? AppTheme.deepDarkBackground : const Color(0xFFF8FAFC);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
     final subTextColor = isDark ? Colors.white70 : const Color(0xFF475569);
 
     return Scaffold(
@@ -165,7 +166,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                       ),
                       child: const Icon(
                         Icons.privacy_tip_outlined,
-                        color: Color(0xFF2563EB),
+                        color: AppTheme.actionBlue,
                         size: 36,
                       ),
                     ),
@@ -218,14 +219,6 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
-                            ),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF2563EB),
-                            foregroundColor: Colors.white,
-                            elevation: 4,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
                             ),
                           ),
                         ),

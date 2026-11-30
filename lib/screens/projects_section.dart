@@ -346,16 +346,6 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                               },
                               icon: const Icon(Icons.shop_rounded, size: 15),
                               label: const Text('View on Play Store'),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppTheme.primaryBlue,
-                                foregroundColor: Colors.white,
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 10,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                              ),
                             ),
                           ),
                         if (project.projectUrl != null &&
@@ -370,18 +360,6 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                               },
                               icon: const Icon(Icons.code_rounded, size: 15),
                               label: const Text('View Source Code'),
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: AppTheme.primaryBlue,
-                                side: const BorderSide(
-                                  color: AppTheme.primaryBlue,
-                                ),
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 10,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                              ),
                             ),
                           ),
                       ],
@@ -724,14 +702,6 @@ class _ProjectsSectionState extends State<ProjectsSection> {
           onPressed: () => _launchURL(project.projectUrl),
           icon: const Icon(Icons.shop_rounded, size: 14),
           label: const Text('View on Google Play →'),
-          style: OutlinedButton.styleFrom(
-            foregroundColor: AppTheme.primaryBlue,
-            side: const BorderSide(color: AppTheme.primaryBlue),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
-          ),
         ),
       ],
     );

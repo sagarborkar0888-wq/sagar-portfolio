@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
 
 class ContactFeaturedProjectCard extends StatelessWidget {
   final bool isDark;
@@ -12,14 +13,14 @@ class ContactFeaturedProjectCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
     final subTextColor = isDark ? Colors.white70 : const Color(0xFF475569);
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF0F111A) : Colors.white,
+        color: isDark ? AppTheme.darkCardSurface : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: const Color(0xFF3B82F6).withValues(alpha: 0.4),
@@ -58,7 +59,7 @@ class ContactFeaturedProjectCard extends StatelessWidget {
                 child: const Text(
                   "Play Store",
                   style: TextStyle(
-                    color: Color(0xFF2563EB),
+                    color: AppTheme.actionBlue,
                     fontSize: 10.5,
                     fontWeight: FontWeight.bold,
                   ),
@@ -111,14 +112,14 @@ class ContactFeaturedProjectCard extends StatelessWidget {
               icon: const Text(
                 "View Project",
                 style: TextStyle(
-                  color: Color(0xFF2563EB),
+                  color: AppTheme.actionBlue,
                   fontWeight: FontWeight.bold,
                   fontSize: 13,
                 ),
               ),
               label: const Icon(
                 Icons.arrow_forward,
-                color: Color(0xFF2563EB),
+                color: AppTheme.actionBlue,
                 size: 16,
               ),
             ),
