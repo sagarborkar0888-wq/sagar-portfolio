@@ -67,7 +67,9 @@ Defined centrally in `lib/core/theme/app_theme.dart`.
 - `AppTheme.backgroundGradient`: Linear gradient from `#0F0F12` through `#18181C` to `#09090B`.
 
 ### Typography
-- **Font Family:** Default Flutter Material 3 system font (Roboto on Android/Web).
+- **Font Package:** `google_fonts: ^6.2.1`
+  - **Headings & Display:** `Space Grotesk` (`AppTheme.headingStyle`, tight tracking, bold/semibold weights).
+  - **Body & Controls:** `Inter` (`AppTheme.bodyStyle`, high legibility, 1.4-1.5 line heights).
 - **Scale:**
   - Headlines: 36px (Large), 28px (Medium / Screen headers), 20–22px (Section titles).
   - Cards & Badges: 16–18px (Card titles), 14px (Body text, input labels), 10–12px (Tags, chips, and timestamps).
@@ -176,3 +178,38 @@ Configured globally in `AppTheme.darkTheme` and `AppTheme.lightTheme`:
   - `journey_achievements_section.dart` and `role_badges.dart` remain in `lib/widgets/`.
 - **Validation:**
   - Ran `flutter analyze` via Flutter SDK; verified 0 issues found. App builds and runs cleanly.
+
+### [2026-11-30 - Home Screen Redesign]
+**Option 1: Minimal & Editorial Redesign of Home Screen (`lib/features/home/`)**
+- **Git Branch:** Created and pushed to `home-redesign`.
+- **Typography & Font System:**
+  - Added `google_fonts: ^6.2.1` to `pubspec.yaml`.
+  - Configured `Space Grotesk` for headings and display titles, and `Inter` for body copy, text themes, and buttons in `lib/core/theme/app_theme.dart`.
+  - Added reusable helper getters `AppTheme.headingStyle()` and `AppTheme.bodyStyle()`.
+- **Hero Section Overhaul:**
+  - Consolidated 6 gradient full-width buttons down to 2 purposeful actions:
+    1. Primary CTA: `Explore Featured Work` (smooth scroll to featured project spotlight).
+    2. Secondary CTA: `Discuss a Project` (direct slide navigation to Contact section).
+  - Removed fuzzy neon blurred shadows around the avatar; implemented clean double-ring framed portrait with 2px `AppTheme.actionBlue` border.
+  - Removed decorative emojis (`👋`, `🌟`, `🚀`, `💼`, `⚡`, `📩`, `🔐`, `📜`, `💡`, `🔥`, `🧠`, `💬`, `📈`, `🌐`, `⏳`) across all headings and buttons.
+- **Color Discipline:**
+  - Removed blue-purple background gradients; adopted `AppTheme.deepDarkBackground` (`#090A0F`) in dark mode and clean `#F8FAFC` in light mode.
+  - Standardized on singular accent color: `AppTheme.actionBlue` (`#2563EB`) with `AppTheme.statusGreen` for status indicators.
+- **Section Layout Diversification:**
+  - Replaced repetitive `_sectionCard` containers with functional, asymmetric layouts.
+  - Upgraded **SocialProX** to a dedicated **Featured Product Showcase** card featuring live status indicator, tech pills, and direct case study / source code buttons.
+  - Replaced isolated mission/about cards with an editorial **About & Engineering Philosophy** section featuring 3 structured capability columns (Architecture, State Management, Backend & Cloud).
+  - Modernized **Client Testimonial** card with quotation icon and refined typography.
+- **Relocated Legal Links & Streamlined FABs:**
+  - Moved `Privacy Policy` and `Terms & Conditions` from hero fold to footer.
+  - Removed redundant red GitHub floating action button; unified floating actions to `BackToTopButton` and a single green WhatsApp chat FAB.
+- **Drawer Menu Polish:**
+  - Stripped all emojis from drawer menu items for a clean, professional aesthetic.
+- **Child Widgets Updated:**
+  - `animated_stat_counter.dart`: Replaced gradient text shader mask with solid `AppTheme.actionBlue` and Space Grotesk.
+  - `animated_typing_role.dart`: Replaced gradient text mask and cyan dot with `AppTheme.actionBlue` and `AppTheme.statusGreen` active dot.
+  - `career_timeline.dart`: Replaced gradient badge with solid `AppTheme.actionBlue` and Space Grotesk headings.
+- **Verification:**
+  - Passed `flutter analyze` with 0 issues.
+  - Passed `flutter build web` in 40.6s.
+  - Hot restarted Chrome web session (`task-523`) successfully.
