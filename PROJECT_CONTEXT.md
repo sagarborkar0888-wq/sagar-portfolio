@@ -27,15 +27,15 @@
 
 | Screen Name | File Path | Purpose | How Reached |
 | :--- | :--- | :--- | :--- |
-| **HomeSection** | `lib/screens/home_section.dart` | Main single-page portfolio feed with hero greeting, animated role title, quick navigation CTA column, section summaries, career timeline, achievements gallery, client feedback, and floating contact FABs. | Initial application launch (`home: const HomeSection()` in `lib/app.dart`). |
-| **AboutSection** | `lib/screens/about_section.dart` | Deep-dive autobiography, developer philosophy, mission statement, core capabilities, tech stack badges, "Beyond Code" hobbies, and SocialProX spotlight card. | Slide transition from Home hero button ("🚀 About Me") or Drawer menu item ("About Me"). |
-| **SkillsSection** | `lib/screens/skills_section.dart` | Interactive category-filtered skills showcase (All, Frontend, Backend, Tools) with animated percentage progress bars and direct WhatsApp project inquiry CTA buttons. Fully theme-adaptive (light & dark). | Slide transition from Drawer menu item ("Skills"). |
-| **ProjectsSection** | `lib/screens/projects_section.dart` | Real-world applications catalog (SocialProX, MockTestProX, Portfolio) with details modal dialogs, technology tags, live status indicators, Google Play Store links, and GitHub links. | Slide transition from Home hero button ("🚀 View Projects"), Drawer menu item ("Projects"), or About screen CTA. |
-| **ServicesScreen** | `lib/screens/services_screen.dart` | Comprehensive services breakdown (Mobile App Dev, UI/UX Design, Optimization & Maintenance, Launch & Deployment), workflow process, capability chips, and consultation CTA. | Slide transition from Home hero button ("⚡ What I Can Build"), Drawer menu item ("Features"), or Contact services links. |
-| **PricingSection** | `lib/screens/pricing_section.dart` | Transparent pricing packages (Starter, Standard, Advanced, Custom Enterprise), interactive dynamic cost estimator with screen selectors, deliverables checklist, and WhatsApp inquiry quote builder. | Slide transition from Home hero button ("💼 Pricing & Services") or Drawer menu item ("Pricing"). |
-| **ContactSection** | `lib/screens/contact_section.dart` | Dedicated inquiry hub with validated project inquiry form (prepares formatted message and launches WhatsApp), direct contact channels, availability card, and workflow steps. | Slide transition from Home hero button ("📩 Contact Me"), Drawer menu item ("Contact Us"), or Services CTA. |
-| **PrivacyPolicyScreen** | `lib/screens/privacy_policy_screen.dart` | 10-section legal compliance document detailing user privacy, data collection, cookies, third-party integrations, and user rights. | Slide transition from Home hero legal chip ("🔐 Privacy") or Drawer legal link ("Privacy Policy 🔒"). |
-| **TermsConditionsScreen** | `lib/screens/terms_conditions_screen.dart` | 5-section legal terms document detailing terms of use, intellectual property, service limits, disclaimer, and standardized social action buttons. | Slide transition from Home hero legal chip ("📜 Terms") or Drawer legal link ("Terms & Conditions 📜"). |
+| **HomeSection** | `lib/features/home/presentation/screens/home_section.dart` | Main single-page portfolio feed with hero greeting, animated role title, quick navigation CTA column, section summaries, career timeline, achievements gallery, client feedback, and floating contact FABs. | Initial application launch (`home: const HomeSection()` in `lib/app.dart`). |
+| **AboutSection** | `lib/features/about/presentation/screens/about_section.dart` | Deep-dive autobiography, developer philosophy, mission statement, core capabilities, tech stack badges, "Beyond Code" hobbies, and SocialProX spotlight card. | Slide transition from Home hero button ("🚀 About Me") or Drawer menu item ("About Me"). |
+| **SkillsSection** | `lib/features/skills/presentation/screens/skills_section.dart` | Interactive category-filtered skills showcase (All, Frontend, Backend, Tools) with animated percentage progress bars and direct WhatsApp project inquiry CTA buttons. Fully theme-adaptive (light & dark). | Slide transition from Drawer menu item ("Skills"). |
+| **ProjectsSection** | `lib/features/projects/presentation/screens/projects_section.dart` | Real-world applications catalog (SocialProX, MockTestProX, Portfolio) with details modal dialogs, technology tags, live status indicators, Google Play Store links, and GitHub links. | Slide transition from Home hero button ("🚀 View Projects"), Drawer menu item ("Projects"), or About screen CTA. |
+| **ServicesScreen** | `lib/features/services/presentation/screens/services_screen.dart` | Comprehensive services breakdown (Mobile App Dev, UI/UX Design, Optimization & Maintenance, Launch & Deployment), workflow process, capability chips, and consultation CTA. | Slide transition from Home hero button ("⚡ What I Can Build"), Drawer menu item ("Features"), or Contact services links. |
+| **PricingSection** | `lib/features/pricing/presentation/screens/pricing_section.dart` | Transparent pricing packages (Starter, Standard, Advanced, Custom Enterprise), interactive dynamic cost estimator with screen selectors, deliverables checklist, and WhatsApp inquiry quote builder. | Slide transition from Home hero button ("💼 Pricing & Services") or Drawer menu item ("Pricing"). |
+| **ContactSection** | `lib/features/contact/presentation/screens/contact_section.dart` | Dedicated inquiry hub with validated project inquiry form (prepares formatted message and launches WhatsApp), direct contact channels, availability card, and workflow steps. | Slide transition from Home hero button ("📩 Contact Me"), Drawer menu item ("Contact Us"), or Services CTA. |
+| **PrivacyPolicyScreen** | `lib/features/legal/presentation/screens/privacy_policy_screen.dart` | 10-section legal compliance document detailing user privacy, data collection, cookies, third-party integrations, and user rights. | Slide transition from Home hero legal chip ("🔐 Privacy") or Drawer legal link ("Privacy Policy 🔒"). |
+| **TermsConditionsScreen** | `lib/features/legal/presentation/screens/terms_conditions_screen.dart` | 5-section legal terms document detailing terms of use, intellectual property, service limits, disclaimer, and standardized social action buttons. | Slide transition from Home hero legal chip ("📜 Terms") or Drawer legal link ("Terms & Conditions 📜"). |
 
 ---
 
@@ -91,17 +91,17 @@ Configured globally in `AppTheme.darkTheme` and `AppTheme.lightTheme`:
 
 | Component | File Path | Description |
 | :--- | :--- | :--- |
-| **UiHelper** | `lib/helpers/ui_helper.dart` | Global static utility library providing: <br>• `navigateWithSlideTransition()`: Smooth slide-and-fade page route transition.<br>• `socialButton()`: Gradient container button with icon and URL launcher.<br>• `premiumButton()`: Full-width gradient card button for hero navigation.<br>• `glowButton()`: High-visibility glowing CTA button.<br>• `chipButton()`: Rounded toggleable filter chip.<br>• `animatedCard()`: Hoverable scaling animation container.<br>• `animatedProgressBar()`: Smooth animated loading/progress bar.<br>• `scrollAnimation()` / `fadeSlideSection()`: Visibility-triggered entrance animations.<br>• `showSnackbar()` & `launchUrlLink()`: URL launching and toast notifications. |
-| **ResponsiveNavbar** | `lib/widgets/responsive_navbar.dart` | Top navigation bar adapting between desktop horizontal links and mobile hamburger menu, including brand logo and Light/Dark mode switcher. |
-| **ScrollProgressIndicator** | `lib/widgets/scroll_progress_indicator.dart` | Vertical glowing progress line pinned to screen edge tracking user scroll position. |
-| **BackToTopButton** | `lib/widgets/back_to_top_button.dart` | Floating button that animates in after scrolling down and smoothly scrolls back to top on tap. |
-| **ActivityGalleryWidget** | `lib/widgets/activity_gallery.dart` | Interactive photo and achievement gallery with category filters and full-screen lightbox modal. |
-| **CareerTimelineWidget** | `lib/widgets/career_timeline.dart` | Vertical visual timeline displaying milestones, education, and career achievements. |
-| **RotatingRoleWidget** | `lib/widgets/animated_typing_role.dart` | Animated cycling text widget displaying developer roles with smooth fade transitions. |
-| **AnimatedStatCounterGrid** | `lib/widgets/animated_stat_counter.dart` | Metric counters (years experience, apps built, code commits) that count up smoothly upon entering view. |
-| **LegalSectionCard** | `lib/widgets/legal/legal_section_card.dart` | Standardized numbered card for legal terms and privacy policy clauses. |
-| **Services Widgets** | `lib/widgets/services/*` | Modular cards including `ServiceHero`, `ServiceCard`, `WhyWorkWithMeCard`, `WorkProcessCard`, `CapabilityChipsCard`, `SkillProficiencyCard`, and `ServiceCtaSection`. |
-| **Contact Widgets** | `lib/widgets/contact/*` | Modular components including `ContactHero`, `ContactInfoCard`, `ContactServicesGrid`, `ContactFeaturedProjectCard`, `ContactAvailabilityCard`, `ContactWorkflowCard`, `ContactFormCard`, `ContactPrimaryCta`, and `ContactActionBar`. |
+| **UiHelper** | `lib/shared/helpers/ui_helper.dart` | Global static utility library providing: <br>• `navigateWithSlideTransition()`: Smooth slide-and-fade page route transition.<br>• `socialButton()`: Gradient container button with icon and URL launcher.<br>• `premiumButton()`: Full-width gradient card button for hero navigation.<br>• `glowButton()`: High-visibility glowing CTA button.<br>• `chipButton()`: Rounded toggleable filter chip.<br>• `animatedCard()`: Hoverable scaling animation container.<br>• `animatedProgressBar()`: Smooth animated loading/progress bar.<br>• `scrollAnimation()` / `fadeSlideSection()`: Visibility-triggered entrance animations.<br>• `showSnackbar()` & `launchUrlLink()`: URL launching and toast notifications. |
+| **ResponsiveNavbar** | `lib/shared/widgets/responsive_navbar.dart` | Top navigation bar adapting between desktop horizontal links and mobile hamburger menu, including brand logo and Light/Dark mode switcher. |
+| **ScrollProgressIndicator** | `lib/shared/widgets/scroll_progress_indicator.dart` | Vertical glowing progress line pinned to screen edge tracking user scroll position. |
+| **BackToTopButton** | `lib/shared/widgets/back_to_top_button.dart` | Floating button that animates in after scrolling down and smoothly scrolls back to top on tap. |
+| **ActivityGalleryWidget** | `lib/features/home/presentation/widgets/activity_gallery.dart` | Interactive photo and achievement gallery with category filters and full-screen lightbox modal. |
+| **CareerTimelineWidget** | `lib/features/home/presentation/widgets/career_timeline.dart` | Vertical visual timeline displaying milestones, education, and career achievements. |
+| **RotatingRoleWidget** | `lib/features/home/presentation/widgets/animated_typing_role.dart` | Animated cycling text widget displaying developer roles with smooth fade transitions. |
+| **AnimatedStatCounterGrid** | `lib/features/home/presentation/widgets/animated_stat_counter.dart` | Metric counters (years experience, apps built, code commits) that count up smoothly upon entering view. |
+| **LegalSectionCard** | `lib/features/legal/presentation/widgets/legal_section_card.dart` | Standardized numbered card for legal terms and privacy policy clauses. |
+| **Services Widgets** | `lib/features/services/presentation/widgets/*` | Modular cards including `ServiceHero`, `ServiceCard`, `WhyWorkWithMeCard`, `WorkProcessCard`, `CapabilityChipsCard`, `SkillProficiencyCard`, and `ServiceCtaSection`. |
+| **Contact Widgets** | `lib/features/contact/presentation/widgets/*` | Modular components including `ContactHero`, `ContactInfoCard`, `ContactServicesGrid`, `ContactFeaturedProjectCard`, `ContactAvailabilityCard`, `ContactWorkflowCard`, `ContactFormCard`, `ContactPrimaryCta`, and `ContactActionBar`. |
 
 ---
 
@@ -146,3 +146,33 @@ Configured globally in `AppTheme.darkTheme` and `AppTheme.lightTheme`:
 - **Architecture Analysis:** Analyzed current `lib/` layout, identifying flat screen structure, 680-line monolithic `ui_helper.dart`, embedded data models, hardcoded URLs, and missing central route registry.
 - **Proposal Created:** Formulated and saved full modular target architecture blueprint in `ARCHITECTURE.md` for user approval prior to file migrations.
 - **Preserved Files Verified:** `footer_section.dart`, `journey_achievements_section.dart`, and `role_badges.dart` remain unmodified and in their original locations.
+
+### [2026-11-30 - Architecture Refactoring Step 2]
+**Modular Feature Folders, Core Services/Routes, and Data Sources Migration**
+- **Core Additions (`lib/core/`):**
+  - Added `AppConstants` (`lib/core/constants/app_constants.dart`) for WhatsApp, phone, email, and social URLs.
+  - Added `AppStrings` (`lib/core/constants/app_strings.dart`) for app metadata, titles, and taglines.
+  - Added `AppRoutes` (`lib/core/routes/app_routes.dart`) with centralized route names and slide transition builder.
+  - Added `UrlLauncherService` (`lib/core/services/url_launcher_service.dart`) for unified URL, WhatsApp, email, and phone launching.
+- **Data Layer Additions (`lib/data/`):**
+  - Added clean data models: `ProjectModel`, `PricingPackageModel`, `SkillModel`, and `LegalClauseModel`.
+  - Added static data sources: `ProjectsData`, `PricingData`, `SkillsData`, and `LegalData`.
+  - *Note: In accordance with strict rules, screens retain their inline data until subsequent refactoring phases.*
+- **Feature Folder Migration (`lib/features/`):**
+  - Moved screens and widgets into dedicated feature packages:
+    - `features/home/presentation/{screens, widgets}`
+    - `features/about/presentation/screens`
+    - `features/skills/presentation/screens`
+    - `features/projects/presentation/screens`
+    - `features/services/presentation/{screens, widgets}`
+    - `features/pricing/presentation/screens`
+    - `features/contact/presentation/{screens, widgets}`
+    - `features/legal/presentation/{screens, widgets}`
+- **Shared Folder Migration (`lib/shared/`):**
+  - Moved global widgets to `shared/widgets/` (`responsive_navbar.dart`, `scroll_progress_indicator.dart`, `back_to_top_button.dart`).
+  - Moved `ui_helper.dart` to `shared/helpers/ui_helper.dart`.
+- **Preserved Files Verified:**
+  - `footer_section.dart` remains in `lib/screens/`.
+  - `journey_achievements_section.dart` and `role_badges.dart` remain in `lib/widgets/`.
+- **Validation:**
+  - Ran `flutter analyze` via Flutter SDK; verified 0 issues found. App builds and runs cleanly.
