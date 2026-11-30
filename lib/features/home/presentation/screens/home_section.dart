@@ -15,8 +15,8 @@ import '../../../about/presentation/screens/about_section.dart';
 import '../../../../screens/contact_section.dart';
 import '../../../../screens/pricing_section.dart';
 import '../../../../screens/privacy_policy_screen.dart';
-import '../../../../screens/projects_section.dart';
-import '../../../../screens/services_screen.dart';
+import '../../../projects/presentation/screens/projects_section.dart';
+import '../../../services/presentation/screens/services_screen.dart';
 import '../../../skills/presentation/screens/skills_section.dart';
 import '../../../../screens/terms_conditions_screen.dart';
 

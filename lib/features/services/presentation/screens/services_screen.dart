@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import '../shared/widgets/scroll_progress_indicator.dart';
-import '../widgets/services/capability_chips.dart';
-import '../widgets/services/service_card.dart';
-import '../widgets/services/service_cta.dart';
-import '../widgets/services/service_hero.dart';
-import '../widgets/services/skill_proficiency.dart';
-import '../widgets/services/why_work_with_me.dart';
-import '../widgets/services/work_process_card.dart';
-import '../core/theme/app_theme.dart';
+import '../../../../shared/widgets/scroll_progress_indicator.dart';
+import '../widgets/capability_chips.dart';
+import '../widgets/service_card.dart';
+import '../widgets/service_cta.dart';
+import '../widgets/service_hero.dart';
+import '../widgets/skill_proficiency.dart';
+import '../widgets/why_work_with_me.dart';
+import '../widgets/work_process_card.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class ServicesScreen extends StatefulWidget {
   const ServicesScreen({super.key});

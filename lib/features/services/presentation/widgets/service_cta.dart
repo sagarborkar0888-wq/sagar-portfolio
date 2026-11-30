@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../shared/helpers/ui_helper.dart';
-import '../../screens/contact_section.dart';
-import '../../core/theme/app_theme.dart';
+import '../../../../shared/helpers/ui_helper.dart';
+import '../../../../screens/contact_section.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class ServiceCtaSection extends StatelessWidget {
   const ServiceCtaSection({super.key});

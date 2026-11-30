@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../shared/helpers/ui_helper.dart';
-import '../../core/theme/app_theme.dart';
+import '../../../../shared/helpers/ui_helper.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class SkillProficiencyCard extends StatelessWidget {
   const SkillProficiencyCard({super.key});
