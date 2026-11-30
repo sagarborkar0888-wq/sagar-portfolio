@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../core/theme/app_theme.dart';
-import '../shared/helpers/ui_helper.dart';
-import '../shared/widgets/scroll_progress_indicator.dart';
-import 'contact_section.dart';
-import 'projects_section.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../shared/helpers/ui_helper.dart';
+import '../../../../shared/widgets/scroll_progress_indicator.dart';
+import '../../../../screens/contact_section.dart';
+import '../../../../screens/projects_section.dart';
 
 class AboutSection extends StatefulWidget {
   const AboutSection({super.key});
