@@ -139,3 +139,10 @@ Configured globally in `AppTheme.darkTheme` and `AppTheme.lightTheme`:
   - Updated `.gitignore` to explicitly exclude Python helper scripts (`*.py`) and `build/`.
 - **Documentation:**
   - Generated `PROJECT_CONTEXT.md` to serve as the required single source of truth for all future tasks.
+
+### [2026-11-30 - Architecture Refactoring Step 1]
+**Architecture Analysis and Blueprint Proposal**
+- **Git Branch:** Created and checked out new branch `architecture-refactor`.
+- **Architecture Analysis:** Analyzed current `lib/` layout, identifying flat screen structure, 680-line monolithic `ui_helper.dart`, embedded data models, hardcoded URLs, and missing central route registry.
+- **Proposal Created:** Formulated and saved full modular target architecture blueprint in `ARCHITECTURE.md` for user approval prior to file migrations.
+- **Preserved Files Verified:** `footer_section.dart`, `journey_achievements_section.dart`, and `role_badges.dart` remain unmodified and in their original locations.
