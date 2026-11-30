@@ -59,7 +59,7 @@ class CareerTimelineWidget extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: const BoxDecoration(
-                    gradient: AppTheme.primaryGradient,
+                    color: AppTheme.actionBlue,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -68,13 +68,14 @@ class CareerTimelineWidget extends StatelessWidget {
                     size: 20,
                   ),
                 ),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     'Career Journey & Timeline',
-                    style: TextStyle(
+                    style: AppTheme.headingStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: isDark ? Colors.white : Colors.black87,
+                      color: isDark ? Colors.white : AppTheme.lightTextPrimary,
                     ),
                   ),
                 ),
@@ -99,12 +100,12 @@ class CareerTimelineWidget extends StatelessWidget {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            gradient: AppTheme.primaryGradient,
+                            color: AppTheme.actionBlue,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
                             milestone['year']!,
-                            style: const TextStyle(
+                            style: AppTheme.headingStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
@@ -116,7 +117,7 @@ class CareerTimelineWidget extends StatelessWidget {
                             width: 2,
                             height: 50,
                             margin: const EdgeInsets.symmetric(vertical: 4),
-                            color: AppTheme.primaryBlue.withValues(alpha: 0.3),
+                            color: AppTheme.actionBlue.withValues(alpha: 0.25),
                           ),
                       ],
                     ),
@@ -130,18 +131,20 @@ class CareerTimelineWidget extends StatelessWidget {
                           children: [
                             Text(
                               milestone['title']!,
-                              style: TextStyle(
+                              style: AppTheme.headingStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                color: isDark ? Colors.white : Colors.black87,
+                                color: isDark ? Colors.white : AppTheme.lightTextPrimary,
                               ),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               milestone['desc']!,
-                              style: TextStyle(
+                              style: AppTheme.bodyStyle(
                                 fontSize: 14,
-                                color: isDark ? Colors.white70 : Colors.black54,
+                                color: isDark
+                                    ? Colors.white70
+                                    : AppTheme.lightTextPrimary.withValues(alpha: 0.7),
                                 height: 1.4,
                               ),
                             ),

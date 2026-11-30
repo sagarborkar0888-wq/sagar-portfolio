@@ -56,16 +56,12 @@ class AnimatedStatCounterGrid extends StatelessWidget {
                       duration: const Duration(seconds: 2),
                       curve: Curves.easeOutCubic,
                       builder: (context, value, child) {
-                        return ShaderMask(
-                          shaderCallback: (bounds) =>
-                              AppTheme.primaryGradient.createShader(bounds),
-                          child: Text(
-                            '${value.toInt()}${stat['suffix']}',
-                            style: const TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
+                        return Text(
+                          '${value.toInt()}${stat['suffix']}',
+                          style: AppTheme.headingStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                            color: AppTheme.actionBlue,
                           ),
                         );
                       },
@@ -74,10 +70,12 @@ class AnimatedStatCounterGrid extends StatelessWidget {
                     Text(
                       stat['label'] as String,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: AppTheme.bodyStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
-                        color: isDark ? Colors.white70 : Colors.black54,
+                        color: isDark
+                            ? Colors.white70
+                            : AppTheme.lightTextPrimary.withValues(alpha: 0.7),
                       ),
                     ),
                   ],

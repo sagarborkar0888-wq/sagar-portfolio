@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/providers/navigation_provider.dart';
 import '../../../../core/providers/theme_provider.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -91,71 +92,50 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
       ),
       endDrawer: _buildMenu(context, isDark),
       body: Container(
-        decoration: BoxDecoration(
-          gradient: isDark
-              ? AppTheme.backgroundGradient
-              : const LinearGradient(
-                  colors: [
-                    Color(0xFFF8FAFC),
-                    Color(0xFFEFF6FF),
-                    Color(0xFFF1F5F9),
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-        ),
+        color: isDark ? AppTheme.deepDarkBackground : const Color(0xFFF8FAFC),
         child: Stack(
           children: [
             SingleChildScrollView(
               controller: _scrollController,
               child: Column(
                 children: [
-                  const SizedBox(height: 40),
+                  const SizedBox(height: 48),
 
-                  // 🔥 HERO SECTION
+                  // HERO SECTION
                   Container(
                     key: _homeKey,
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Column(
                       children: [
-                        // Profile Image with Glow & Parallax
+                        // Clean Framed Portrait (No Neon Blurred Shadows)
                         Container(
-                          width: 135,
-                          height: 135,
+                          width: 130,
+                          height: 130,
+                          padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppTheme.primaryBlue.withValues(
-                                  alpha: 0.45,
-                                ),
-                                blurRadius: 30,
-                                spreadRadius: 4,
-                              ),
-                              BoxShadow(
-                                color: AppTheme.secondaryPurple.withValues(
-                                  alpha: 0.3,
-                                ),
-                                blurRadius: 40,
-                                spreadRadius: 8,
-                              ),
-                            ],
+                            border: Border.all(
+                              color: isDark
+                                  ? AppTheme.actionBlue.withValues(alpha: 0.5)
+                                  : AppTheme.actionBlue,
+                              width: 2,
+                            ),
                           ),
                           child: ClipOval(
                             child: Image.asset(
                               'assets/images/sagar_borkar_Sg.webp',
-                              width: 135,
-                              height: 135,
+                              width: 122,
+                              height: 122,
                               fit: BoxFit.cover,
                               errorBuilder: (context, error, stackTrace) {
                                 return Container(
-                                  color: AppTheme.primaryBlue.withValues(
-                                    alpha: 0.2,
+                                  color: AppTheme.actionBlue.withValues(
+                                    alpha: 0.1,
                                   ),
                                   child: const Icon(
                                     Icons.person_rounded,
-                                    size: 64,
-                                    color: AppTheme.primaryBlue,
+                                    size: 56,
+                                    color: AppTheme.actionBlue,
                                   ),
                                 );
                               },
@@ -163,253 +143,240 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                           ),
                         ),
 
-                        const SizedBox(height: 24),
-
-                        // Greeting
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            'Hi, I am Sagar Borkar 👋',
-                            maxLines: 1,
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                              color: isDark ? Colors.white : Colors.black87,
-                              letterSpacing: -0.2,
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 20),
 
                         // Rotating Role Transition Widget
                         const RotatingRoleWidget(),
 
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 18),
 
-                        // Subtitle Tagline
-                        Text(
-                          'Founder & Developer of SocialProX\nA cross-platform social media app',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: isDark ? Colors.white70 : Colors.black54,
-                            height: 1.4,
+                        // Greeting / Name Header (Space Grotesk, No Emojis)
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            'Sagar Borkar',
+                            maxLines: 1,
+                            style: AppTheme.headingStyle(
+                              fontSize: 34,
+                              fontWeight: FontWeight.bold,
+                              color: isDark
+                                  ? Colors.white
+                                  : AppTheme.lightTextPrimary,
+                              letterSpacing: -0.5,
+                            ),
                           ),
                         ),
 
-                        const SizedBox(height: 30),
+                        const SizedBox(height: 12),
 
-                        // CTA Buttons
+                        // Subtitle Value Proposition
                         ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 450),
-                          child: Column(
-                            children: [
-                              UiHelper.premiumButton(
-                                text: "🌟 Journey & Achievements",
-                                onTap: () {
-                                  ref
-                                          .read(activeSectionProvider.notifier)
-                                          .state =
-                                      NavigationSection.journey;
-                                  _scrollToSection(NavigationSection.journey);
-                                },
-                              ),
-                              UiHelper.verticalSpace(10),
-                              UiHelper.premiumButton(
-                                text: "🚀 About Me",
-                                onTap: () {
-                                  ref
-                                          .read(activeSectionProvider.notifier)
-                                          .state =
-                                      NavigationSection.about;
-                                  UiHelper.navigateWithSlideTransition(
-                                    context,
-                                    const AboutSection(),
-                                  );
-                                },
-                              ),
-                              UiHelper.verticalSpace(10),
-                              UiHelper.premiumButton(
-                                text: "🚀 View Projects",
-                                onTap: () {
-                                  ref
-                                          .read(activeSectionProvider.notifier)
-                                          .state =
-                                      NavigationSection.projects;
-                                  UiHelper.navigateWithSlideTransition(
-                                    context,
-                                    const ProjectsSection(),
-                                  );
-                                },
-                              ),
-                              UiHelper.verticalSpace(10),
-                              UiHelper.premiumButton(
-                                text: "💼 Pricing & Services",
-                                onTap: () {
-                                  ref
-                                          .read(activeSectionProvider.notifier)
-                                          .state =
-                                      NavigationSection.services;
-                                  UiHelper.navigateWithSlideTransition(
-                                    context,
-                                    const PricingSection(),
-                                  );
-                                },
-                              ),
-                              UiHelper.verticalSpace(10),
-                              UiHelper.premiumButton(
-                                text: "⚡ What I Can Build",
-                                onTap: () {
-                                  ref
-                                          .read(activeSectionProvider.notifier)
-                                          .state =
-                                      NavigationSection.services;
-                                  UiHelper.navigateWithSlideTransition(
-                                    context,
-                                    const ServicesScreen(),
-                                  );
-                                },
-                              ),
-                              UiHelper.verticalSpace(10),
-                              UiHelper.premiumButton(
-                                text: "📩 Contact Me",
-                                onTap: () {
-                                  ref
-                                          .read(activeSectionProvider.notifier)
-                                          .state =
-                                      NavigationSection.contact;
-                                  UiHelper.navigateWithSlideTransition(
-                                    context,
-                                    const ContactSection(),
-                                  );
-                                },
-                              ),
-                            ],
+                          constraints: const BoxConstraints(maxWidth: 620),
+                          child: Text(
+                            'Full-Stack Cross-Platform Mobile Engineer & Founder of SocialProX.\nArchitecting robust, production-grade applications with clean code, scalable state management, and fluid user experiences.',
+                            textAlign: TextAlign.center,
+                            style: AppTheme.bodyStyle(
+                              fontSize: 15,
+                              color: isDark
+                                  ? Colors.white70
+                                  : AppTheme.lightTextPrimary.withValues(
+                                      alpha: 0.75,
+                                    ),
+                              height: 1.5,
+                            ),
                           ),
                         ),
 
-                        const SizedBox(height: 25),
+                        const SizedBox(height: 28),
 
-                        // Quick Legal Links
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            _miniButton(
-                              context,
-                              "🔐 Privacy",
-                              const PrivacyPolicyScreen(),
-                              isDark,
-                            ),
-                            UiHelper.horizontalSpace(10),
-                            _miniButton(
-                              context,
-                              "📜 Terms",
-                              const TermsConditionsScreen(),
-                              isDark,
-                            ),
-                          ],
+                        // Consolidated 2 Hero CTAs (Replacing 6 Buttons)
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final isMobile = constraints.maxWidth < 460;
+                            return Wrap(
+                              spacing: 14,
+                              runSpacing: 12,
+                              alignment: WrapAlignment.center,
+                              children: [
+                                // Primary CTA: Explore Featured Work
+                                SizedBox(
+                                  width: isMobile ? double.infinity : null,
+                                  child: ElevatedButton.icon(
+                                    onPressed: () {
+                                      ref
+                                              .read(
+                                                activeSectionProvider.notifier,
+                                              )
+                                              .state =
+                                          NavigationSection.projects;
+                                      _scrollToSection(
+                                        NavigationSection.projects,
+                                      );
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: AppTheme.actionBlue,
+                                      foregroundColor: Colors.white,
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 24,
+                                        vertical: 14,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      elevation: 0,
+                                    ),
+                                    icon: const Icon(
+                                      Icons.arrow_downward_rounded,
+                                      size: 18,
+                                    ),
+                                    label: Text(
+                                      'Explore Featured Work',
+                                      style: AppTheme.bodyStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                // Secondary CTA: Discuss a Project
+                                SizedBox(
+                                  width: isMobile ? double.infinity : null,
+                                  child: OutlinedButton.icon(
+                                    onPressed: () {
+                                      ref
+                                              .read(
+                                                activeSectionProvider.notifier,
+                                              )
+                                              .state =
+                                          NavigationSection.contact;
+                                      UiHelper.navigateWithSlideTransition(
+                                        context,
+                                        const ContactSection(),
+                                      );
+                                    },
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: isDark
+                                          ? Colors.white
+                                          : AppTheme.actionBlue,
+                                      side: BorderSide(
+                                        color: isDark
+                                            ? Colors.white.withValues(
+                                                alpha: 0.25,
+                                              )
+                                            : AppTheme.actionBlue,
+                                        width: 1.5,
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 24,
+                                        vertical: 14,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                    ),
+                                    icon: const Icon(
+                                      Icons.chat_bubble_outline_rounded,
+                                      size: 18,
+                                    ),
+                                    label: Text(
+                                      'Discuss a Project',
+                                      style: AppTheme.bodyStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14,
+                                        color: isDark
+                                            ? Colors.white
+                                            : AppTheme.actionBlue,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
                         ),
                       ],
                     ),
                   ),
 
-                  const SizedBox(height: 50),
+                  const SizedBox(height: 56),
 
-                  // 🔥 ABOUT SECTION SUMMARY
-                  // 🔥 ABOUT SECTION SUMMARY
+                  // FEATURED PRODUCT SPOTLIGHT (SocialProX)
+                  Container(
+                    key: _projectsKey,
+                    margin: const EdgeInsets.symmetric(horizontal: 20),
+                    child: _buildFeaturedProjectCard(context, isDark),
+                  ),
+
+                  const SizedBox(height: 48),
+
+                  // ABOUT & ENGINEERING APPROACH SECTION
                   Container(
                     key: _aboutKey,
+                    margin: const EdgeInsets.symmetric(horizontal: 20),
+                    child: _buildAboutSection(context, isDark),
+                  ),
+
+                  const SizedBox(height: 40),
+
+                  // VERIFIED METRICS & TECH STATS
+                  Container(
+                    key: _skillsKey,
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        UiHelper.scrollAnimation(
-                          child: _sectionCard(
-                            "💡 About Me",
-                            "Full Stack App Developer | UI/UX Enthusiast | Building SocialProX",
-                            Icons.person,
-                            isDark,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: Text(
+                            'Verified Engineering Metrics',
+                            style: AppTheme.headingStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: isDark
+                                  ? Colors.white
+                                  : AppTheme.lightTextPrimary,
+                            ),
                           ),
                         ),
-                        _sectionCard(
-                          "🚀 My Mission",
-                          "Creating apps that bring real impact and freedom.",
-                          Icons.rocket_launch,
-                          isDark,
-                        ),
+                        const SizedBox(height: 14),
+                        const AnimatedStatCounterGrid(),
                       ],
                     ),
                   ),
 
-                  // 🔥 CAREER TIMELINE SECTION
+                  const SizedBox(height: 40),
+
+                  // CAREER TIMELINE SECTION
                   const CareerTimelineWidget(),
 
-                  // 🔥 JOURNEY & ACHIEVEMENTS GALLERY SECTION
+                  const SizedBox(height: 40),
+
+                  // JOURNEY & ACHIEVEMENTS GALLERY SECTION
                   Container(
                     key: _journeyKey,
                     child: const ActivityGalleryWidget(),
                   ),
 
-                  // 🔥 SERVICES / WHAT I DO SECTION SUMMARY
+                  const SizedBox(height: 40),
+
+                  // SERVICES / CAPABILITIES SUMMARY
                   Container(
                     key: _servicesKey,
-                    child: UiHelper.scrollAnimation(
-                      child: _sectionCard(
-                        "💼 What I Do",
-                        "• Mobile App Development\n• UI Design\n• Cross-platform Apps",
-                        Icons.work,
-                        isDark,
-                      ),
-                    ),
+                    margin: const EdgeInsets.symmetric(horizontal: 20),
+                    child: _buildServicesCard(context, isDark),
                   ),
 
-                  // 🔥 PROJECTS SECTION SUMMARY
+                  const SizedBox(height: 36),
+
+                  // CLIENT TESTIMONIAL
                   Container(
-                    key: _projectsKey,
-                    child: Column(
-                      children: [
-                        _sectionCard(
-                          "🔥 SocialProX",
-                          "Built a social media app with chat, feed & media sharing",
-                          Icons.verified,
-                          isDark,
-                        ),
-                      ],
-                    ),
+                    margin: const EdgeInsets.symmetric(horizontal: 20),
+                    child: _buildTestimonialCard(isDark),
                   ),
 
-                  // 🔥 SKILLS & STATS SECTION SUMMARY
-                  Container(
-                    key: _skillsKey,
-                    child: Column(
-                      children: [
-                        _sectionCard(
-                          "🧠 Tech Stack",
-                          "Flutter • Dart • Supabase • Cloudinary • REST APIs",
-                          Icons.memory,
-                          isDark,
-                        ),
-                        // Animated Stat Counter Grid
-                        const AnimatedStatCounterGrid(),
+                  const SizedBox(height: 48),
 
-                        _sectionCard(
-                          "💬 Client Feedback",
-                          "“Clean UI & smooth experience. Impressive work!”",
-                          Icons.star,
-                          isDark,
-                        ),
-                        _sectionCard(
-                          "📈 Growth",
-                          "Focused on building, improving, and scaling real apps",
-                          Icons.trending_up,
-                          isDark,
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(height: 30),
-
-                  // 🔥 CONNECT / CONTACT SECTION SUMMARY
+                  // CONNECT / CONTACT SECTION
                   Container(
                     key: _contactKey,
                     padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -417,69 +384,95 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "🌐 Connect With Me",
-                          style: TextStyle(
-                            color: isDark ? Colors.white : Colors.black87,
-                            fontSize: 22,
+                          'Connect & Inquire',
+                          style: AppTheme.headingStyle(
+                            fontSize: 24,
                             fontWeight: FontWeight.bold,
+                            color: isDark
+                                ? Colors.white
+                                : AppTheme.lightTextPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Available for mobile app development contracts, freelance collaborations, and technical consultations.',
+                          style: AppTheme.bodyStyle(
+                            fontSize: 14,
+                            color: isDark ? Colors.white70 : Colors.black54,
                           ),
                         ),
                         const SizedBox(height: 20),
-                        UiHelper.scrollAnimation(
-                          child: UiHelper.glowButton(
-                            text: "🚀 Start Your Project",
-                            onTap: () {
-                              ref.read(activeSectionProvider.notifier).state =
-                                  NavigationSection.contact;
-                              UiHelper.navigateWithSlideTransition(
-                                context,
-                                const ContactSection(),
-                              );
-                            },
+                        ElevatedButton.icon(
+                          onPressed: () {
+                            ref.read(activeSectionProvider.notifier).state =
+                                NavigationSection.contact;
+                            UiHelper.navigateWithSlideTransition(
+                              context,
+                              const ContactSection(),
+                            );
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppTheme.actionBlue,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 24,
+                              vertical: 14,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            elevation: 0,
+                          ),
+                          icon: const Icon(Icons.send_rounded, size: 18),
+                          label: Text(
+                            'Start a Project Consultation',
+                            style: AppTheme.bodyStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 25),
+                        const SizedBox(height: 28),
                         Wrap(
                           spacing: 10,
                           runSpacing: 10,
                           children: [
                             UiHelper.socialButton(
-                              text: "Instagram",
-                              icon: Icons.camera_alt,
-                              url:
-                                  "https://www.instagram.com/sagar_borkar_sg?igsh=bmM4cG9tbjh2ZGFm",
-                            ),
-                            UiHelper.socialButton(
-                              text: "LinkedIn",
+                              text: 'LinkedIn',
                               icon: Icons.work,
-                              url:
-                                  "https://www.linkedin.com/in/sagar-borkar-724ba7315",
+                              url: AppConstants.linkedinUrl,
                             ),
                             UiHelper.socialButton(
-                              text: "Facebook",
-                              icon: Icons.facebook,
-                              url: "https://www.facebook.com/share/1KDS9vSibg/",
-                            ),
-                            UiHelper.socialButton(
-                              text: "GitHub",
+                              text: 'GitHub',
                               icon: Icons.code,
-                              url: "https://github.com/sagarborkar0888-wq",
+                              url: AppConstants.githubUrl,
                             ),
                             UiHelper.socialButton(
-                              text: "WhatsApp",
+                              text: 'WhatsApp',
                               icon: Icons.chat,
                               url:
-                                  "https://wa.me/918788357452?text=🚀%20Project%20Inquiry%0A%0AHi%20Sagar%20👋%0A%0AI%20found%20your%20portfolio%20and%20I%E2%80%99m%20interested%20in%20working%20with%20you.",
+                                  'https://wa.me/${AppConstants.whatsappNumber}?text=Project%20Inquiry%0A%0AHi%20Sagar,%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.',
                             ),
                             UiHelper.socialButton(
-                              text: "Email",
+                              text: 'Email',
                               icon: Icons.email,
-                              url: "mailto:sagarborkar0888@email.com",
+                              url: 'mailto:${AppConstants.emailAddress}',
                             ),
                             UiHelper.socialButton(
-                              text: "Call",
+                              text: 'Call',
                               icon: Icons.call,
-                              url: "tel:+918788357452",
+                              url: 'tel:${AppConstants.phoneTel}',
+                            ),
+                            UiHelper.socialButton(
+                              text: 'Instagram',
+                              icon: Icons.camera_alt,
+                              url: AppConstants.instagramUrl,
+                            ),
+                            UiHelper.socialButton(
+                              text: 'Facebook',
+                              icon: Icons.facebook,
+                              url: AppConstants.facebookUrl,
                             ),
                           ],
                         ),
@@ -487,35 +480,16 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                     ),
                   ),
 
-                  const SizedBox(height: 40),
+                  const SizedBox(height: 56),
 
-                  // 🔥 FOOTER
-                  UiHelper.scrollAnimation(
-                    child: Text(
-                      "🚀 Available for freelance & collaborations",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: isDark ? Colors.white70 : Colors.black54,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 5),
-                  UiHelper.scrollAnimation(
-                    child: Text(
-                      "⏳ Response within 24 hours",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: isDark ? Colors.white54 : Colors.black45,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 40),
+                  // FOOTER WITH LEGAL LINKS
+                  _buildFooter(context, isDark),
+                  const SizedBox(height: 36),
                 ],
               ),
             ),
 
-            // Vertical Glowing Scroll Progress Line along the left edge
+            // Vertical Scroll Progress Line along the left edge
             Positioned(
               left: 0,
               top: 0,
@@ -533,33 +507,572 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
           // Back To Top Floating Action Button
           BackToTopButton(scrollController: _scrollController),
           const SizedBox(height: 10),
+          // Single Floating WhatsApp Action Button
           FloatingActionButton(
-            heroTag: "whatsapp",
+            heroTag: 'whatsapp_fab',
             mini: true,
-            backgroundColor: Colors.green,
+            backgroundColor: AppTheme.whatsappGreen,
+            tooltip: 'Chat on WhatsApp',
             onPressed: () {
               UiHelper.launchUrlLink(
-                "https://wa.me/918788357452?text=🚀%20Project%20Inquiry%0A%0AHi%20Sagar%20👋%0A%0AI%20found%20your%20portfolio%20and%20I%E2%80%99m%20interested%20in%20working%20with%20you.",
+                'https://wa.me/${AppConstants.whatsappNumber}?text=Project%20Inquiry%0A%0AHi%20Sagar,%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.',
               );
             },
-            child: const Icon(Icons.chat),
-          ),
-          const SizedBox(height: 10),
-          FloatingActionButton(
-            heroTag: "github",
-            mini: true,
-            backgroundColor: Colors.red,
-            onPressed: () {
-              UiHelper.launchUrlLink("https://github.com/sagarborkar0888-wq");
-            },
-            child: const Icon(Icons.code),
+            child: const Icon(Icons.chat, color: Colors.white),
           ),
         ],
       ),
     );
   }
 
-  Widget _miniButton(
+  // FEATURED PRODUCT CARD: SocialProX
+  Widget _buildFeaturedProjectCard(BuildContext context, bool isDark) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: isDark ? AppTheme.darkSurface : Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.08)
+              : Colors.black.withValues(alpha: 0.08),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header Badge Row
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 5,
+                ),
+                decoration: BoxDecoration(
+                  color: AppTheme.actionBlue.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  'FEATURED CASE STUDY',
+                  style: AppTheme.headingStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.actionBlue,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+              ),
+              Row(
+                children: [
+                  Container(
+                    width: 7,
+                    height: 7,
+                    decoration: const BoxDecoration(
+                      color: AppTheme.statusGreen,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    'Production Live',
+                    style: AppTheme.bodyStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: AppTheme.statusGreen,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 16),
+
+          Text(
+            'SocialProX — Full-Stack Social Network',
+            style: AppTheme.headingStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: isDark ? Colors.white : AppTheme.lightTextPrimary,
+            ),
+          ),
+
+          const SizedBox(height: 10),
+
+          Text(
+            'Engineered from the ground up using Flutter and Supabase. Features real-time direct messaging, dynamic algorithmic feeds, stories, Cloudinary-powered media compression, and row-level security authentication.',
+            style: AppTheme.bodyStyle(
+              fontSize: 14,
+              color: isDark ? Colors.white70 : Colors.black87,
+              height: 1.5,
+            ),
+          ),
+
+          const SizedBox(height: 18),
+
+          // Tech Stack Pills
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _techChip('Flutter', isDark),
+              _techChip('Dart', isDark),
+              _techChip('Supabase', isDark),
+              _techChip('Cloudinary', isDark),
+              _techChip('Riverpod', isDark),
+              _techChip('REST APIs', isDark),
+            ],
+          ),
+
+          const SizedBox(height: 22),
+
+          // Action Buttons
+          Wrap(
+            spacing: 12,
+            runSpacing: 10,
+            children: [
+              ElevatedButton.icon(
+                onPressed: () {
+                  ref.read(activeSectionProvider.notifier).state =
+                      NavigationSection.projects;
+                  UiHelper.navigateWithSlideTransition(
+                    context,
+                    const ProjectsSection(),
+                  );
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.actionBlue,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 12,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  elevation: 0,
+                ),
+                icon: const Icon(Icons.arrow_forward_rounded, size: 16),
+                label: Text(
+                  'View Case Study',
+                  style: AppTheme.bodyStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+              OutlinedButton.icon(
+                onPressed: () {
+                  UiHelper.launchUrlLink(
+                    'https://github.com/sagarborkar0888-wq/SocialProX-A-Social-Media-App',
+                  );
+                },
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: isDark ? Colors.white : AppTheme.actionBlue,
+                  side: BorderSide(
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.2)
+                        : AppTheme.actionBlue.withValues(alpha: 0.4),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 12,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                icon: const Icon(Icons.code_rounded, size: 16),
+                label: Text(
+                  'Source Code',
+                  style: AppTheme.bodyStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
+                    color: isDark ? Colors.white : AppTheme.actionBlue,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _techChip(String label, bool isDark) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: isDark
+            ? Colors.white.withValues(alpha: 0.05)
+            : Colors.black.withValues(alpha: 0.04),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.08)
+              : Colors.black.withValues(alpha: 0.08),
+        ),
+      ),
+      child: Text(
+        label,
+        style: AppTheme.bodyStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w500,
+          color: isDark ? Colors.white70 : Colors.black87,
+        ),
+      ),
+    );
+  }
+
+  // ABOUT & CORE CAPABILITIES
+  Widget _buildAboutSection(BuildContext context, bool isDark) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: isDark ? AppTheme.darkSurface : Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.08)
+              : Colors.black.withValues(alpha: 0.08),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'About & Engineering Philosophy',
+            style: AppTheme.headingStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: isDark ? Colors.white : AppTheme.lightTextPrimary,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'I build clean, cross-platform applications focused on maintainability, sound architecture, and fluid performance. From architecture design to production release, I deliver end-to-end software solutions.',
+            style: AppTheme.bodyStyle(
+              fontSize: 14,
+              color: isDark ? Colors.white70 : Colors.black87,
+              height: 1.5,
+            ),
+          ),
+          const SizedBox(height: 20),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final isWide = constraints.maxWidth > 580;
+              return isWide
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: _capabilityColumn(
+                            'Architecture',
+                            'Feature-based modular structures, clean separation of concerns, and testable code.',
+                            Icons.layers_outlined,
+                            isDark,
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: _capabilityColumn(
+                            'State Management',
+                            'Riverpod-driven reactive architectures with predictable, immutable state flows.',
+                            Icons.sync_alt_rounded,
+                            isDark,
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: _capabilityColumn(
+                            'Backend & Cloud',
+                            'Supabase real-time integrations, REST APIs, authentication, and Cloudinary media pipelines.',
+                            Icons.cloud_outlined,
+                            isDark,
+                          ),
+                        ),
+                      ],
+                    )
+                  : Column(
+                      children: [
+                        _capabilityColumn(
+                          'Architecture',
+                          'Feature-based modular structures, clean separation of concerns, and testable code.',
+                          Icons.layers_outlined,
+                          isDark,
+                        ),
+                        const SizedBox(height: 14),
+                        _capabilityColumn(
+                          'State Management',
+                          'Riverpod-driven reactive architectures with predictable, immutable state flows.',
+                          Icons.sync_alt_rounded,
+                          isDark,
+                        ),
+                        const SizedBox(height: 14),
+                        _capabilityColumn(
+                          'Backend & Cloud',
+                          'Supabase real-time integrations, REST APIs, authentication, and Cloudinary media pipelines.',
+                          Icons.cloud_outlined,
+                          isDark,
+                        ),
+                      ],
+                    );
+            },
+          ),
+          const SizedBox(height: 18),
+          TextButton.icon(
+            onPressed: () {
+              ref.read(activeSectionProvider.notifier).state =
+                  NavigationSection.about;
+              UiHelper.navigateWithSlideTransition(
+                context,
+                const AboutSection(),
+              );
+            },
+            icon: const Icon(
+              Icons.arrow_forward_rounded,
+              size: 16,
+              color: AppTheme.actionBlue,
+            ),
+            label: Text(
+              'Read Full Autobiography & Core Story',
+              style: AppTheme.bodyStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 13,
+                color: AppTheme.actionBlue,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _capabilityColumn(
+    String title,
+    String desc,
+    IconData icon,
+    bool isDark,
+  ) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: isDark
+            ? Colors.white.withValues(alpha: 0.03)
+            : Colors.black.withValues(alpha: 0.02),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.05)
+              : Colors.black.withValues(alpha: 0.05),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: AppTheme.actionBlue, size: 22),
+          const SizedBox(height: 8),
+          Text(
+            title,
+            style: AppTheme.headingStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+              color: isDark ? Colors.white : AppTheme.lightTextPrimary,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            desc,
+            style: AppTheme.bodyStyle(
+              fontSize: 12,
+              color: isDark ? Colors.white60 : Colors.black54,
+              height: 1.4,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // SERVICES / WHAT I DO CARD
+  Widget _buildServicesCard(BuildContext context, bool isDark) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: isDark ? AppTheme.darkSurface : Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.08)
+              : Colors.black.withValues(alpha: 0.08),
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppTheme.actionBlue.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(
+              Icons.devices_rounded,
+              color: AppTheme.actionBlue,
+              size: 28,
+            ),
+          ),
+          const SizedBox(width: 18),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Freelance & Development Services',
+                  style: AppTheme.headingStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                    color: isDark ? Colors.white : AppTheme.lightTextPrimary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Cross-Platform Mobile Apps • Custom UI Systems • Performance Optimization',
+                  style: AppTheme.bodyStyle(
+                    fontSize: 13,
+                    color: isDark ? Colors.white70 : Colors.black54,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          IconButton(
+            onPressed: () {
+              ref.read(activeSectionProvider.notifier).state =
+                  NavigationSection.services;
+              UiHelper.navigateWithSlideTransition(
+                context,
+                const ServicesScreen(),
+              );
+            },
+            icon: const Icon(
+              Icons.arrow_forward_ios_rounded,
+              size: 16,
+              color: AppTheme.actionBlue,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // CLIENT TESTIMONIAL CARD
+  Widget _buildTestimonialCard(bool isDark) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: isDark ? AppTheme.darkSurface : Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.08)
+              : Colors.black.withValues(alpha: 0.08),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(
+            Icons.format_quote_rounded,
+            color: AppTheme.actionBlue,
+            size: 30,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '“Clean UI, well-structured architecture, and smooth performance. Impressive engineering discipline.”',
+            style: AppTheme.headingStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+              color: isDark ? Colors.white : AppTheme.lightTextPrimary,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            '— Client & Collaborator Feedback',
+            style: AppTheme.bodyStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppTheme.actionBlue,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // MINIMAL EDITORIAL FOOTER
+  Widget _buildFooter(BuildContext context, bool isDark) {
+    return Column(
+      children: [
+        Text(
+          'Available for freelance & contract roles • Response within 24 hours',
+          textAlign: TextAlign.center,
+          style: AppTheme.bodyStyle(
+            fontSize: 13,
+            color: isDark ? Colors.white70 : Colors.black54,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        const SizedBox(height: 14),
+        // Relocated Legal Links in Footer
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _footerLegalLink(
+              context,
+              'Privacy Policy',
+              const PrivacyPolicyScreen(),
+              isDark,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Text(
+                '•',
+                style: TextStyle(
+                  color: isDark ? Colors.white30 : Colors.black26,
+                ),
+              ),
+            ),
+            _footerLegalLink(
+              context,
+              'Terms & Conditions',
+              const TermsConditionsScreen(),
+              isDark,
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Text(
+          '© 2026 Sagar Borkar. All rights reserved.',
+          textAlign: TextAlign.center,
+          style: AppTheme.bodyStyle(
+            fontSize: 12,
+            color: isDark ? Colors.white38 : Colors.black38,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _footerLegalLink(
     BuildContext context,
     String text,
     Widget page,
@@ -569,79 +1082,22 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
       onTap: () {
         UiHelper.navigateWithSlideTransition(context, page);
       },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          color: AppTheme.primaryBlue.withValues(alpha: 0.1),
-          border: Border.all(
-            color: AppTheme.primaryBlue.withValues(alpha: 0.25),
-          ),
-        ),
-        child: Text(
-          text,
-          style: TextStyle(
-            color: isDark ? Colors.white : Colors.black87,
-            fontSize: 13,
-            fontWeight: FontWeight.w500,
-          ),
+      child: Text(
+        text,
+        style: AppTheme.bodyStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w500,
+          color: isDark ? Colors.white70 : AppTheme.actionBlue,
         ),
       ),
     );
   }
 
-  Widget _sectionCard(String title, String desc, IconData icon, bool isDark) {
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        color: isDark
-            ? AppTheme.darkSurface.withValues(alpha: 0.6)
-            : Colors.white.withValues(alpha: 0.8),
-        border: Border.all(
-          color: isDark
-              ? Colors.white.withValues(alpha: 0.08)
-              : Colors.black.withValues(alpha: 0.08),
-        ),
-      ),
-      child: Row(
-        children: [
-          Icon(icon, color: AppTheme.primaryBlue, size: 30),
-          const SizedBox(width: 15),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    color: isDark ? Colors.white : Colors.black87,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  desc,
-                  style: TextStyle(
-                    color: isDark ? Colors.white70 : Colors.black54,
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
+  // CLEAN DRAWER MENU (No Emojis)
   Widget _buildMenu(BuildContext context, bool isDark) {
     return Drawer(
       child: Container(
-        color: isDark ? AppTheme.darkBackground : const Color(0xFFF8FAFC),
+        color: isDark ? AppTheme.deepDarkBackground : const Color(0xFFF8FAFC),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -667,11 +1123,11 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                     ),
                     const SizedBox(width: 10),
                     Text(
-                      "Sagar Borkar",
-                      style: TextStyle(
-                        fontSize: 20,
+                      'Sagar Borkar',
+                      style: AppTheme.headingStyle(
+                        fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: isDark ? Colors.white : Colors.black87,
+                        color: isDark ? Colors.white : AppTheme.lightTextPrimary,
                       ),
                     ),
                   ],
@@ -687,25 +1143,25 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                 ),
               ],
             ),
-            const SizedBox(height: 20),
-            _menuItem(context, "Features", const ServicesScreen(), isDark),
-            _menuItem(context, "Skills", const SkillsSection(), isDark),
-            _menuItem(context, "Projects", const ProjectsSection(), isDark),
-            _menuItem(context, "About Me", const AboutSection(), isDark),
-            _menuItem(context, "Contact Us", const ContactSection(), isDark),
-            _menuItem(context, "Pricing", const PricingSection(), isDark),
-            const SizedBox(height: 20),
-            Divider(color: isDark ? Colors.white24 : Colors.black12),
-            const SizedBox(height: 10),
+            const SizedBox(height: 24),
+            _menuItem(context, 'Features & Services', const ServicesScreen(), isDark),
+            _menuItem(context, 'Skills & Tools', const SkillsSection(), isDark),
+            _menuItem(context, 'Projects & Work', const ProjectsSection(), isDark),
+            _menuItem(context, 'About Me', const AboutSection(), isDark),
+            _menuItem(context, 'Pricing Packages', const PricingSection(), isDark),
+            _menuItem(context, 'Contact & Inquire', const ContactSection(), isDark),
+            const SizedBox(height: 18),
+            Divider(color: isDark ? Colors.white12 : Colors.black12),
+            const SizedBox(height: 8),
             _menuItem(
               context,
-              "Privacy Policy 🔒",
+              'Privacy Policy',
               const PrivacyPolicyScreen(),
               isDark,
             ),
             _menuItem(
               context,
-              "Terms & Conditions 📜",
+              'Terms & Conditions',
               const TermsConditionsScreen(),
               isDark,
             ),
@@ -726,22 +1182,22 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
         Navigator.pop(context);
         UiHelper.navigateWithSlideTransition(context, page);
       },
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(8),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
-        margin: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+        margin: const EdgeInsets.symmetric(vertical: 2),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           color: isDark
-              ? Colors.white.withValues(alpha: 0.05)
-              : Colors.black.withValues(alpha: 0.04),
+              ? Colors.white.withValues(alpha: 0.04)
+              : Colors.black.withValues(alpha: 0.03),
         ),
         child: Text(
           text,
-          style: TextStyle(
-            fontSize: 17,
-            color: isDark ? Colors.white : Colors.black87,
+          style: AppTheme.bodyStyle(
+            fontSize: 15,
+            color: isDark ? Colors.white : AppTheme.lightTextPrimary,
             fontWeight: FontWeight.w500,
           ),
         ),

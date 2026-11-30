@@ -42,14 +42,14 @@ class _RotatingRoleWidgetState extends State<RotatingRoleWidget> {
   Widget build(BuildContext context) {
     return RepaintBoundary(
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         decoration: BoxDecoration(
           color: Theme.of(context).brightness == Brightness.dark
               ? AppTheme.darkSurface.withValues(alpha: 0.7)
               : Colors.white.withValues(alpha: 0.8),
-          borderRadius: BorderRadius.circular(25),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: AppTheme.primaryBlue.withValues(alpha: 0.3),
+            color: AppTheme.actionBlue.withValues(alpha: 0.25),
           ),
         ),
         child: Row(
@@ -59,11 +59,11 @@ class _RotatingRoleWidgetState extends State<RotatingRoleWidget> {
               width: 8,
               height: 8,
               decoration: const BoxDecoration(
-                color: AppTheme.accentCyan,
+                color: AppTheme.statusGreen,
                 shape: BoxShape.circle,
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 8),
             AnimatedSwitcher(
               duration: const Duration(milliseconds: 500),
               transitionBuilder: (Widget child, Animation<double> animation) {
@@ -80,18 +80,14 @@ class _RotatingRoleWidgetState extends State<RotatingRoleWidget> {
                   ),
                 );
               },
-              child: ShaderMask(
+              child: Text(
+                _roles[_currentIndex],
                 key: ValueKey<int>(_currentIndex),
-                shaderCallback: (bounds) =>
-                    AppTheme.primaryGradient.createShader(bounds),
-                child: Text(
-                  _roles[_currentIndex],
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                    letterSpacing: 0.3,
-                  ),
+                style: AppTheme.headingStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: AppTheme.actionBlue,
+                  letterSpacing: 0.4,
                 ),
               ),
             ),
