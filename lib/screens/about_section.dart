@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
-import '../helpers/ui_helper.dart';
-import '../widgets/scroll_progress_indicator.dart';
+import '../shared/helpers/ui_helper.dart';
+import '../shared/widgets/scroll_progress_indicator.dart';
 import 'contact_section.dart';
 import 'projects_section.dart';
 

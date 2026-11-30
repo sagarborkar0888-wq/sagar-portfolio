@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../helpers/ui_helper.dart';
+import '../shared/helpers/ui_helper.dart';
 import '../widgets/contact/contact_action_bar.dart';
 import '../widgets/contact/contact_availability_card.dart';
 import '../widgets/contact/contact_featured_project_card.dart';
@@ -10,7 +10,7 @@ import '../widgets/contact/contact_info_card.dart';
 import '../widgets/contact/contact_primary_cta.dart';
 import '../widgets/contact/contact_services_grid.dart';
 import '../widgets/contact/contact_workflow_card.dart';
-import '../widgets/scroll_progress_indicator.dart';
+import '../shared/widgets/scroll_progress_indicator.dart';
 import '../core/theme/app_theme.dart';
 
 class ContactSection extends StatefulWidget {

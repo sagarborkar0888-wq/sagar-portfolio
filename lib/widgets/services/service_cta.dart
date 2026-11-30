@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../helpers/ui_helper.dart';
+import '../../shared/helpers/ui_helper.dart';
 import '../../screens/contact_section.dart';
 import '../../core/theme/app_theme.dart';
 

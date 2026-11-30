@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/scroll_progress_indicator.dart';
+import '../shared/widgets/scroll_progress_indicator.dart';
 import '../widgets/services/capability_chips.dart';
 import '../widgets/services/service_card.dart';
 import '../widgets/services/service_cta.dart';

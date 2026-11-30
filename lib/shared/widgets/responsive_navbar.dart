@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../core/providers/navigation_provider.dart';
-import '../core/providers/theme_provider.dart';
-import '../core/theme/app_theme.dart';
+import '../../core/providers/navigation_provider.dart';
+import '../../core/providers/theme_provider.dart';
+import '../../core/theme/app_theme.dart';
 
 class ResponsiveNavbar extends ConsumerWidget implements PreferredSizeWidget {
   final Function(NavigationSection section) onSectionSelected;

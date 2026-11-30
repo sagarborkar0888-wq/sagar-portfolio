@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
-import '../helpers/ui_helper.dart';
+import '../shared/helpers/ui_helper.dart';
 
 class SkillsSection extends StatefulWidget {
   const SkillsSection({super.key});
