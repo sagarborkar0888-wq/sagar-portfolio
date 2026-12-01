@@ -58,7 +58,7 @@ class _ContactHeroState extends State<ContactHero>
     if (!_precached) {
       _precached = true;
       precacheImage(
-        const AssetImage('assets/images/sagar_borkar_Sg.webp'),
+        const AssetImage('assets/images/sagar_contact_duke.webp'),
         context,
       );
     }
@@ -114,7 +114,7 @@ class _ContactHeroState extends State<ContactHero>
     return LayoutBuilder(
       builder: (context, constraints) {
         final isDesktop = constraints.maxWidth >= 720;
-        final photoSize = isDesktop ? 120.0 : 96.0;
+        final photoSize = isDesktop ? 140.0 : 114.0;
 
         if (isDesktop) {
           return Row(
@@ -139,7 +139,7 @@ class _ContactHeroState extends State<ContactHero>
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             _buildAvatar(isDark, photoSize),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             _buildTextBlock(
               context,
               isDark: isDark,
@@ -169,11 +169,11 @@ class _ContactHeroState extends State<ContactHero>
       ),
       child: ClipOval(
         child: Image.asset(
-          'assets/images/sagar_borkar_Sg.webp',
+          'assets/images/sagar_contact_duke.webp',
           width: size - 4,
           height: size - 4,
           cacheWidth: cachePx,
-          alignment: const Alignment(0, 0.08),
+          alignment: const Alignment(0, -0.55),
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) => Icon(
             Icons.person_outline,
@@ -201,7 +201,7 @@ class _ContactHeroState extends State<ContactHero>
       children: [
         // Availability Badge with Pulsing Dot
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
             color: AppTheme.statusGreen.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(20),
@@ -252,32 +252,32 @@ class _ContactHeroState extends State<ContactHero>
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 10),
 
         // Title
         Text(
           "Let's Work Together",
           textAlign: align,
           style: AppTheme.headingStyle(
-            fontSize: centered ? 28 : 32,
+            fontSize: centered ? 26 : 30,
             fontWeight: FontWeight.bold,
             color: textColor,
             letterSpacing: -0.5,
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 4),
 
         // Subtitle
         Text(
           'Turning ideas into powerful digital experiences.',
           textAlign: align,
           style: AppTheme.bodyStyle(
-            fontSize: 15,
+            fontSize: 14.5,
             color: subTextColor,
-            height: 1.45,
+            height: 1.4,
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 8),
 
         // 2-Line Client Intro
         ConstrainedBox(
@@ -288,11 +288,11 @@ class _ContactHeroState extends State<ContactHero>
             style: AppTheme.bodyStyle(
               fontSize: 13.5,
               color: subTextColor,
-              height: 1.5,
+              height: 1.45,
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
 
         // Proof Line & "See pricing" Link
         Wrap(

@@ -101,7 +101,7 @@ class LegalData {
       icon: Icons.contact_support_outlined,
       items: [
         'Developer: Sagar Borkar',
-        'Email: sagarborkar0888@email.com',
+        'Email: sagarborkar0888@gmail.com',
         'Phone: +91 8788357452',
         'Location: India',
       ],

@@ -66,10 +66,7 @@ class _ContactSectionState extends State<ContactSection> {
             physics: const BouncingScrollPhysics(),
             slivers: [
               SliverPadding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 20,
-                ),
+                padding: const EdgeInsets.fromLTRB(20, 6, 20, 20),
                 sliver: SliverList(
                   delegate: SliverChildListDelegate([
                     Center(
@@ -84,7 +81,7 @@ class _ContactSectionState extends State<ContactSection> {
                                 onLaunch: _launch,
                               ),
                             ),
-                            const SizedBox(height: AppTheme.spaceSection),
+                            const SizedBox(height: 24),
 
                             // 2. Responsive Main Content
                             // Desktop (>= 768px): Contacts left, Form right

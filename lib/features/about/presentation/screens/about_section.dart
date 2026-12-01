@@ -849,7 +849,7 @@ class _AboutSectionState extends State<AboutSection> {
               icon: Icons.email_rounded,
               label: 'Email',
               onTap: () =>
-                  UiHelper.launchUrlLink('mailto:sagarborkar0888@example.com'),
+                  UiHelper.launchUrlLink('mailto:sagarborkar0888@gmail.com'),
               isDark: isDark,
             ),
             _buildSocialPill(

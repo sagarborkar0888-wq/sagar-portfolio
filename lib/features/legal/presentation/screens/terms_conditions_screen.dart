@@ -224,7 +224,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                         UiHelper.socialButton(
                           text: "Email",
                           icon: Icons.email,
-                          url: "mailto:sagarborkar0888@email.com",
+                          url: "mailto:sagarborkar0888@gmail.com",
                         ),
                         UiHelper.socialButton(
                           text: "Call",

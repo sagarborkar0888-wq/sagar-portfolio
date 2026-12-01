@@ -3,7 +3,7 @@ class AppConstants {
   static const String developerName = 'Sagar Borkar';
   static const String developerRole = 'Full Stack App Developer';
   static const String whatsappNumber = '918788357452';
-  static const String emailAddress = 'sagarborkar0888@email.com';
+  static const String emailAddress = 'sagarborkar0888@gmail.com';
   static const String phoneTel = '+918788357452';
 
   // Social URLs
