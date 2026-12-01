@@ -252,3 +252,15 @@ Configured globally in `AppTheme.darkTheme` and `AppTheme.lightTheme`:
 - **Verification:**
   - Passed `flutter analyze` with 0 issues.
   - Passed `flutter build web`.
+
+### [2026-12-01 - Remove 4 Photos & Gallery Cards]
+**Asset & Gallery Cleanup (`lib/features/home/presentation/widgets/activity_gallery.dart` & `assets/images/`)**
+- Deleted 4 requested images from `assets/images/` (and removed stale tracked copies from `build/web/assets/assets/images/`):
+  - `assets/images/sagar_NSS_photo_2.webp`
+  - `assets/images/sagar_persional_photo_8.webp`
+  - `assets/images/sagar_persional_photo_9.webp`
+  - `assets/images/sagar_persional_photo_10.webp`
+- Removed their corresponding `ActivityMoment` cards (`drama_2`, `personal_7`, `personal_8`) from `ActivityGalleryWidget.moments` in `activity_gallery.dart`.
+- **Verification:**
+  - Passed `flutter analyze` with 0 issues.
+  - Passed `flutter build web`.

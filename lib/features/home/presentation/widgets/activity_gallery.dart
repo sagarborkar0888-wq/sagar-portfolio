@@ -33,7 +33,7 @@ class ActivityGalleryWidget extends StatefulWidget {
   const ActivityGalleryWidget({super.key});
 
   static const List<ActivityMoment> moments = [
-    // 👤 PERSONAL (8 photos)
+    // 👤 PERSONAL (6 photos)
     ActivityMoment(
       id: 'personal_1',
       title: 'Personal Journey',
@@ -104,28 +104,6 @@ class ActivityGalleryWidget extends StatefulWidget {
       fallbackIcon: Icons.center_focus_strong_rounded,
       highlights: ['Focus', 'Determination', 'Consistency'],
     ),
-    ActivityMoment(
-      id: 'personal_7',
-      title: 'Moments & Memories',
-      category: 'Personal',
-      year: '2024',
-      badgeText: '👤 Personal',
-      caption: 'Cherished memories and personal life snapshots.',
-      imagePath: 'assets/images/sagar_persional_photo_9.webp',
-      fallbackIcon: Icons.collections_rounded,
-      highlights: ['Memories', 'Snapshots', 'Life'],
-    ),
-    ActivityMoment(
-      id: 'personal_8',
-      title: 'Personal Path',
-      category: 'Personal',
-      year: '2024',
-      badgeText: '👤 Personal',
-      caption: 'Embracing challenges and stepping forward with clarity.',
-      imagePath: 'assets/images/sagar_persional_photo_10.webp',
-      fallbackIcon: Icons.alt_route_rounded,
-      highlights: ['Clarity', 'Growth', 'Forward Drive'],
-    ),
 
     // 📜 NSS & VOLUNTEERING (3 photos)
     ActivityMoment(
@@ -165,7 +143,7 @@ class ActivityGalleryWidget extends StatefulWidget {
       highlights: ['Community Work', 'Social Awareness', 'Volunteering'],
     ),
 
-    // 🎭 DRAMA & CREATIVE (5 photos)
+    // 🎭 DRAMA & CREATIVE (4 photos)
     ActivityMoment(
       id: 'drama_1',
       title: 'NSS Drama Performance',
@@ -177,18 +155,6 @@ class ActivityGalleryWidget extends StatefulWidget {
       imagePath: 'assets/images/sagar_NSS_photo_1.webp',
       fallbackIcon: Icons.theater_comedy_rounded,
       highlights: ['Stage Drama', 'NSS Cultural', 'Social Message'],
-    ),
-    ActivityMoment(
-      id: 'drama_2',
-      title: 'Stage Role & Dialogue',
-      category: 'Drama & Creative',
-      year: '2024',
-      badgeText: '🎭 Stage Role',
-      caption:
-          'Performing a character role on stage holding a microphone alongside fellow student drama cast members.',
-      imagePath: 'assets/images/sagar_NSS_photo_2.webp',
-      fallbackIcon: Icons.mic_external_on_rounded,
-      highlights: ['Stage Role', 'Character Acting', 'Team Performance'],
     ),
     ActivityMoment(
       id: 'drama_3',
