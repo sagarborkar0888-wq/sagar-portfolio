@@ -6,149 +6,157 @@ class ContactWorkflowCard extends StatelessWidget {
 
   const ContactWorkflowCard({super.key, required this.isDark});
 
+  static const List<({String num, String title, IconData icon})> _steps = [
+    (
+      num: '01',
+      title: 'Tell Me Your Idea',
+      icon: Icons.lightbulb_outline,
+    ),
+    (
+      num: '02',
+      title: 'Discuss Requirements',
+      icon: Icons.forum_outlined,
+    ),
+    (
+      num: '03',
+      title: 'Development',
+      icon: Icons.code,
+    ),
+    (
+      num: '04',
+      title: 'Testing & Refinement',
+      icon: Icons.fact_check_outlined,
+    ),
+    (
+      num: '05',
+      title: 'Delivery',
+      icon: Icons.rocket_launch_outlined,
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
+    final dividerColor = isDark
+        ? Colors.white.withValues(alpha: 0.1)
+        : Colors.black.withValues(alpha: 0.1);
 
-    final steps = [
-      {"num": "01", "title": "Tell Me Your Idea"},
-      {"num": "02", "title": "Discuss Requirements"},
-      {"num": "03", "title": "Development"},
-      {"num": "04", "title": "Testing & Refinement"},
-      {"num": "05", "title": "Delivery"},
-    ];
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: isDark ? AppTheme.darkCardSurface : Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: isDark
-              ? Colors.white.withValues(alpha: 0.08)
-              : Colors.black.withValues(alpha: 0.06),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Divider(height: 1, thickness: 1, color: dividerColor),
+        const SizedBox(height: 20),
+        Text(
+          'How It Works',
+          style: AppTheme.headingStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: textColor,
+          ),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: isDark
-                ? Colors.black.withValues(alpha: 0.5)
-                : Colors.black.withValues(alpha: 0.04),
-            blurRadius: 14,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "⚡ How We Work",
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: textColor,
-              letterSpacing: 0.2,
-            ),
-          ),
-          const SizedBox(height: 14),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            child: Row(
-              children: steps.asMap().entries.map((entry) {
-                final idx = entry.key;
-                final step = entry.value;
-                final isLast = idx == steps.length - 1;
-
-                return Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? Colors.white.withValues(alpha: 0.04)
-                            : const Color(0xFFF1F5F9),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: const Color(0xFF3B82F6).withValues(alpha: 0.3),
+        const SizedBox(height: 14),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final isDesktop = constraints.maxWidth >= 720;
+            if (isDesktop) {
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (int i = 0; i < _steps.length; i++) ...[
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(
+                                  _steps[i].icon,
+                                  size: 15,
+                                  color: AppTheme.actionBlue,
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  _steps[i].num,
+                                  style: AppTheme.headingStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppTheme.actionBlue,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              _steps[i].title,
+                              style: AppTheme.bodyStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: textColor,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            step["num"]!,
-                            style: const TextStyle(
-                              color: AppTheme.actionBlue,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 11,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            step["title"]!,
-                            style: TextStyle(
-                              color: textColor,
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
                       ),
                     ),
-                    if (!isLast)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        child: Icon(
-                          Icons.chevron_right,
-                          color: isDark ? Colors.white38 : Colors.black26,
-                          size: 18,
-                        ),
+                    if (i < _steps.length - 1)
+                      Container(
+                        width: 1,
+                        height: 40,
+                        color: dividerColor,
                       ),
                   ],
-                );
-              }).toList(),
-            ),
-          ),
-          const SizedBox(height: 14),
-          Divider(color: isDark ? Colors.white10 : Colors.black12),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 12,
-            runSpacing: 6,
-            children: [
-              _buildWorkflowMeta(
-                Icons.timer_outlined,
-                "Response: Within 24 hours",
-              ),
-              _buildWorkflowMeta(
-                Icons.schedule_outlined,
-                "Working Hours: Flexible",
-              ),
-              _buildWorkflowMeta(
-                Icons.star_outline,
-                "Projects: Limited for quality",
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
+                ],
+              );
+            }
 
-  Widget _buildWorkflowMeta(IconData icon, String text) {
-    final subTextColor = isDark ? Colors.white70 : const Color(0xFF475569);
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, color: subTextColor, size: 13),
-        const SizedBox(width: 5),
-        Text(text, style: TextStyle(color: subTextColor, fontSize: 11.5)),
+            return Column(
+              children: [
+                for (int i = 0; i < _steps.length; i++) ...[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Row(
+                      children: [
+                        Icon(
+                          _steps[i].icon,
+                          size: 16,
+                          color: AppTheme.actionBlue,
+                        ),
+                        const SizedBox(width: 8),
+                        SizedBox(
+                          width: 26,
+                          child: Text(
+                            _steps[i].num,
+                            style: AppTheme.headingStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.actionBlue,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            _steps[i].title,
+                            style: AppTheme.bodyStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w600,
+                              color: textColor,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (i < _steps.length - 1)
+                    Divider(height: 1, thickness: 1, color: dividerColor),
+                ],
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: 20),
+        Divider(height: 1, thickness: 1, color: dividerColor),
       ],
     );
   }

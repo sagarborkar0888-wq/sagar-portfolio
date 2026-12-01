@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+final RouteObserver<ModalRoute<void>> appRouteObserver =
+    RouteObserver<ModalRoute<void>>();
+
 class AppRoutes {
   static const String home = '/';
   static const String about = '/about';
@@ -14,25 +17,25 @@ class AppRoutes {
   static PageRouteBuilder<T> buildSlideRoute<T>({
     required Widget page,
     RouteSettings? settings,
-    Duration duration = const Duration(milliseconds: 400),
+    Duration duration = const Duration(milliseconds: 280),
   }) {
     return PageRouteBuilder<T>(
+      opaque: true,
+      maintainState: true,
       settings: settings,
       pageBuilder: (context, animation, secondaryAnimation) => page,
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        final curved = CurvedAnimation(
-          parent: animation,
-          curve: Curves.easeOutCubic,
-        );
+        final tween = Tween<Offset>(
+          begin: const Offset(1.0, 0.0),
+          end: Offset.zero,
+        ).chain(CurveTween(curve: Curves.easeOutCubic));
         return SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(1.0, 0.0),
-            end: Offset.zero,
-          ).animate(curved),
-          child: FadeTransition(opacity: curved, child: child),
+          position: animation.drive(tween),
+          child: child,
         );
       },
       transitionDuration: duration,
+      reverseTransitionDuration: const Duration(milliseconds: 240),
     );
   }
 }

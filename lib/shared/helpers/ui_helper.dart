@@ -357,19 +357,20 @@ class UiHelper {
   ) {
     return Navigator.push<T>(
       context,
-      PageRouteBuilder(
-        transitionDuration: const Duration(milliseconds: 400),
-        reverseTransitionDuration: const Duration(milliseconds: 300),
+      PageRouteBuilder<T>(
+        opaque: true,
+        maintainState: true,
+        transitionDuration: const Duration(milliseconds: 280),
+        reverseTransitionDuration: const Duration(milliseconds: 240),
         pageBuilder: (context, animation, secondaryAnimation) => targetPage,
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          const curve = Curves.easeInOut;
-          final tween = Tween(
+          final tween = Tween<Offset>(
             begin: const Offset(1.0, 0.0),
             end: Offset.zero,
-          ).chain(CurveTween(curve: curve));
+          ).chain(CurveTween(curve: Curves.easeOutCubic));
           return SlideTransition(
             position: animation.drive(tween),
-            child: FadeTransition(opacity: animation, child: child),
+            child: child,
           );
         },
       ),

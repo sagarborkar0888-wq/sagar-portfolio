@@ -7,7 +7,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/helpers/ui_helper.dart';
 import '../widgets/activity_gallery.dart';
 import '../widgets/animated_stat_counter.dart';
-import '../widgets/animated_typing_role.dart';
+import '../widgets/hero_section.dart';
 import '../../../../shared/widgets/back_to_top_button.dart';
 import '../widgets/career_timeline.dart';
 import '../../../../shared/widgets/responsive_navbar.dart';
@@ -103,207 +103,27 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
               controller: _scrollController,
               child: Column(
                 children: [
-                  const SizedBox(height: AppTheme.spaceSection),
-
                   // HERO SECTION
-                  Container(
+                  HomeHeroSection(
                     key: _homeKey,
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: Column(
-                      children: [
-                        // Clean Framed Portrait (No Neon Blurred Shadows)
-                        Container(
-                          width: 130,
-                          height: 130,
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: isDark
-                                  ? AppTheme.actionBlue.withValues(alpha: 0.5)
-                                  : AppTheme.actionBlue,
-                              width: 2,
-                            ),
-                          ),
-                          child: ClipOval(
-                            child: Image.asset(
-                              'assets/images/sagar_borkar_Sg.webp',
-                              width: 122,
-                              height: 122,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return Container(
-                                  color: AppTheme.actionBlue.withValues(
-                                    alpha: 0.1,
-                                  ),
-                                  child: const Icon(
-                                    Icons.person_rounded,
-                                    size: 56,
-                                    color: AppTheme.actionBlue,
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 20),
-
-                        // Rotating Role Transition Widget
-                        const RotatingRoleWidget(),
-
-                        const SizedBox(height: 18),
-
-                        // Greeting / Name Header (Space Grotesk, No Emojis)
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            'Sagar Borkar',
-                            maxLines: 1,
-                            style: AppTheme.headingStyle(
-                              fontSize: 34,
-                              fontWeight: FontWeight.bold,
-                              color: isDark
-                                  ? Colors.white
-                                  : AppTheme.lightTextPrimary,
-                              letterSpacing: -0.5,
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 12),
-
-                        // Subtitle Value Proposition
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 620),
-                          child: Text(
-                            'Full-Stack Cross-Platform Mobile Engineer & Founder of SocialProX.\nArchitecting robust, production-grade applications with clean code, scalable state management, and fluid user experiences.',
-                            textAlign: TextAlign.center,
-                            style: AppTheme.bodyStyle(
-                              fontSize: 15,
-                              color: isDark
-                                  ? Colors.white70
-                                  : AppTheme.lightTextPrimary.withValues(
-                                      alpha: 0.75,
-                                    ),
-                              height: 1.5,
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 28),
-
-                        // Consolidated 2 Hero CTAs (Replacing 6 Buttons)
-                        LayoutBuilder(
-                          builder: (context, constraints) {
-                            final isMobile = constraints.maxWidth < 460;
-                            return Wrap(
-                              spacing: 14,
-                              runSpacing: 12,
-                              alignment: WrapAlignment.center,
-                              children: [
-                                // Primary CTA: Explore Featured Work
-                                SizedBox(
-                                  width: isMobile ? double.infinity : null,
-                                  child: ElevatedButton.icon(
-                                    onPressed: () {
-                                      ref
-                                              .read(
-                                                activeSectionProvider.notifier,
-                                              )
-                                              .state =
-                                          NavigationSection.projects;
-                                      _scrollToSection(
-                                        NavigationSection.projects,
-                                      );
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: AppTheme.actionBlue,
-                                      foregroundColor: Colors.white,
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 24,
-                                        vertical: 14,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      elevation: 0,
-                                    ),
-                                    icon: const Icon(
-                                      Icons.arrow_downward_rounded,
-                                      size: 18,
-                                    ),
-                                    label: Text(
-                                      'Explore Featured Work',
-                                      style: AppTheme.bodyStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 14,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                // Secondary CTA: Discuss a Project
-                                SizedBox(
-                                  width: isMobile ? double.infinity : null,
-                                  child: OutlinedButton.icon(
-                                    onPressed: () {
-                                      ref
-                                              .read(
-                                                activeSectionProvider.notifier,
-                                              )
-                                              .state =
-                                          NavigationSection.contact;
-                                      UiHelper.navigateWithSlideTransition(
-                                        context,
-                                        const ContactSection(),
-                                      );
-                                    },
-                                    style: OutlinedButton.styleFrom(
-                                      foregroundColor: isDark
-                                          ? Colors.white
-                                          : AppTheme.actionBlue,
-                                      side: BorderSide(
-                                        color: isDark
-                                            ? Colors.white.withValues(
-                                                alpha: 0.25,
-                                              )
-                                            : AppTheme.actionBlue,
-                                        width: 1.5,
-                                      ),
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 24,
-                                        vertical: 14,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                    ),
-                                    icon: const Icon(
-                                      Icons.chat_bubble_outline_rounded,
-                                      size: 18,
-                                    ),
-                                    label: Text(
-                                      'Discuss a Project',
-                                      style: AppTheme.bodyStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 14,
-                                        color: isDark
-                                            ? Colors.white
-                                            : AppTheme.actionBlue,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
-                        ),
-                      ],
-                    ),
+                    scrollController: _scrollController,
+                    isDark: isDark,
+                    onExploreWork: () {
+                      ref.read(activeSectionProvider.notifier).state =
+                          NavigationSection.projects;
+                      _scrollToSection(NavigationSection.projects);
+                    },
+                    onDiscussProject: () {
+                      ref.read(activeSectionProvider.notifier).state =
+                          NavigationSection.contact;
+                      UiHelper.navigateWithSlideTransition(
+                        context,
+                        const ContactSection(),
+                      );
+                    },
                   ),
 
-                  const SizedBox(height: AppTheme.spaceSection),
+                  const SizedBox(height: AppTheme.spaceCardDesktop),
 
                   // FEATURED PRODUCT SPOTLIGHT (SocialProX)
                   Container(
@@ -321,7 +141,7 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                     child: _buildServicesCard(context, isDark),
                   ),
 
-                  const SizedBox(height: AppTheme.spaceCardDesktop),
+                  const SizedBox(height: AppTheme.spaceSection),
 
                   // PRICING CARD ("View Pricing & Packages")
                   Container(
@@ -1061,7 +881,7 @@ class _HomeSectionState extends ConsumerState<HomeSection> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Starter (2–4 Screens) • Standard (5–10) • Advanced (11–20+) • Custom',
+                      'Basic (3–4 Screens) • Standard (5–7) • Advanced (8–12) • Custom (13+)',
                       style: AppTheme.bodyStyle(
                         fontSize: 13,
                         color: isDark ? Colors.white70 : Colors.black54,

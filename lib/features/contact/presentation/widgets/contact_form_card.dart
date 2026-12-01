@@ -1,85 +1,123 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../shared/helpers/ui_helper.dart';
 
-class ContactFormCard extends StatelessWidget {
+class ContactFormCard extends StatefulWidget {
   final bool isDark;
-  final GlobalKey<FormState> formKey;
-  final TextEditingController nameController;
-  final TextEditingController emailController;
-  final TextEditingController messageController;
-  final bool isSubmitting;
-  final VoidCallback onSubmit;
+  final void Function(String url) onLaunch;
 
   const ContactFormCard({
     super.key,
     required this.isDark,
-    required this.formKey,
-    required this.nameController,
-    required this.emailController,
-    required this.messageController,
-    required this.isSubmitting,
-    required this.onSubmit,
+    required this.onLaunch,
   });
 
   @override
+  State<ContactFormCard> createState() => _ContactFormCardState();
+}
+
+class _ContactFormCardState extends State<ContactFormCard> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _messageController = TextEditingController();
+
+  bool _isSubmitting = false;
+  bool _isPressed = false;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _messageController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submitFormToWhatsApp() async {
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      UiHelper.showSnackbar(context, 'Please fill all required fields');
+      return;
+    }
+
+    setState(() => _isSubmitting = true);
+
+    final message = '''
+*New Project Inquiry*
+
+Name: ${_nameController.text.trim()}
+Email: ${_emailController.text.trim()}
+
+Message:
+${_messageController.text.trim()}
+
+---
+Sent from Portfolio App
+''';
+
+    final url =
+        '${AppConstants.whatsappBaseUrl}?text=${Uri.encodeComponent(message)}';
+
+    await Future.delayed(const Duration(milliseconds: 250));
+    if (mounted) {
+      setState(() => _isSubmitting = false);
+      widget.onLaunch(url);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final cardBg = isDark ? AppTheme.darkFormSurface : Colors.white;
+    final isDark = widget.isDark;
+    final cardBg = isDark ? AppTheme.darkSurface : Colors.white;
     final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
-    final subTextColor = isDark ? Colors.white60 : const Color(0xFF475569);
+    final subTextColor = isDark
+        ? Colors.white60
+        : AppTheme.lightTextPrimary.withValues(alpha: 0.65);
+    final borderColor = isDark
+        ? Colors.white.withValues(alpha: 0.1)
+        : Colors.black.withValues(alpha: 0.08);
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         color: cardBg,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: const Color(0xFF3B82F6).withValues(alpha: 0.3),
-          width: 1.5,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: isDark
-                ? const Color(0xFF3B82F6).withValues(alpha: 0.12)
-                : Colors.black.withValues(alpha: 0.06),
-            blurRadius: 24,
-            spreadRadius: 1,
-          ),
-        ],
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: borderColor, width: 1),
       ),
       child: Form(
-        key: formKey,
+        key: _formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 const Icon(
-                  Icons.rocket_launch,
+                  Icons.rocket_launch_outlined,
                   color: AppTheme.actionBlue,
-                  size: 22,
+                  size: 20,
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  "Start Your Project",
-                  style: TextStyle(
-                    fontSize: 20,
+                  'Start Your Project',
+                  style: AppTheme.headingStyle(
+                    fontSize: 19,
                     fontWeight: FontWeight.bold,
                     color: textColor,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
             Text(
-              "Send your project details directly to my WhatsApp.",
-              style: TextStyle(color: subTextColor, fontSize: 12.5),
+              'Send your project details directly to my WhatsApp.',
+              style: AppTheme.bodyStyle(color: subTextColor, fontSize: 13),
             ),
-            const SizedBox(height: 16),
-
-            // Name Field
-            TextFormField(
-              controller: nameController,
-              style: TextStyle(color: textColor, fontSize: 13.5),
+            const SizedBox(height: 18),
+            _SmoothFocusField(
+              isDark: isDark,
+              controller: _nameController,
+              hintText: 'Your Name',
+              icon: Icons.person_outline,
               textInputAction: TextInputAction.next,
               validator: (val) {
                 if (val == null || val.trim().isEmpty) {
@@ -87,17 +125,13 @@ class ContactFormCard extends StatelessWidget {
                 }
                 return null;
               },
-              decoration: _buildInputDecoration(
-                "Your Name",
-                Icons.person_outline,
-              ),
             ),
             const SizedBox(height: 14),
-
-            // Email Field
-            TextFormField(
-              controller: emailController,
-              style: TextStyle(color: textColor, fontSize: 13.5),
+            _SmoothFocusField(
+              isDark: isDark,
+              controller: _emailController,
+              hintText: 'Your Email',
+              icon: Icons.mail_outline,
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
               validator: (val) {
@@ -109,17 +143,13 @@ class ContactFormCard extends StatelessWidget {
                 }
                 return null;
               },
-              decoration: _buildInputDecoration(
-                "Your Email",
-                Icons.mail_outline,
-              ),
             ),
             const SizedBox(height: 14),
-
-            // Message Field
-            TextFormField(
-              controller: messageController,
-              style: TextStyle(color: textColor, fontSize: 13.5),
+            _SmoothFocusField(
+              isDark: isDark,
+              controller: _messageController,
+              hintText: 'Your Message',
+              icon: Icons.chat_bubble_outline,
               maxLines: 4,
               textInputAction: TextInputAction.done,
               validator: (val) {
@@ -128,130 +158,170 @@ class ContactFormCard extends StatelessWidget {
                 }
                 return null;
               },
-              decoration: _buildInputDecoration(
-                "Your Message",
-                Icons.chat_bubble_outline,
-              ),
             ),
             const SizedBox(height: 20),
-
-            // Primary WhatsApp CTA Button
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: ElevatedButton(
-                onPressed: isSubmitting ? null : onSubmit,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.whatsappGreen,
-                ),
-                child: isSubmitting
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.5,
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                            Colors.white,
-                          ),
-                        ),
-                      )
-                    : const Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.chat_bubble_rounded, size: 18),
-                          SizedBox(width: 8),
-                          Text(
-                            "Start Project on WhatsApp 🚀",
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 0.2,
-                            ),
-                          ),
-                        ],
+            Listener(
+              onPointerDown: (_) => setState(() => _isPressed = true),
+              onPointerUp: (_) => setState(() => _isPressed = false),
+              onPointerCancel: (_) => setState(() => _isPressed = false),
+              child: AnimatedScale(
+                scale: _isPressed ? 0.98 : 1.0,
+                duration: const Duration(milliseconds: 120),
+                curve: Curves.easeOut,
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 46,
+                  child: ElevatedButton.icon(
+                    onPressed: _isSubmitting ? null : _submitFormToWhatsApp,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppTheme.actionBlue,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
                       ),
-              ),
-            ),
-
-            const SizedBox(height: 14),
-
-            // Trust Card
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.04)
-                    : const Color(0xFFF8FAFC),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.06)
-                      : Colors.black.withValues(alpha: 0.05),
-                ),
-              ),
-              child: Column(
-                children: [
-                  Text(
-                    "⚡ Production-ready applications",
-                    style: TextStyle(
-                      color: textColor,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
+                    ),
+                    icon: _isSubmitting
+                        ? const SizedBox(
+                            height: 18,
+                            width: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                Colors.white,
+                              ),
+                            ),
+                          )
+                        : const Icon(Icons.chat_bubble_outline, size: 17),
+                    label: Text(
+                      'Start Project on WhatsApp',
+                      style: AppTheme.bodyStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    "💎 Focused on quality, performance & user experience",
-                    style: TextStyle(color: subTextColor, fontSize: 11.5),
-                  ),
-                ],
+                ),
               ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.schedule_outlined, size: 14, color: subTextColor),
+                const SizedBox(width: 6),
+                Text(
+                  'Usually respond within 24 hours',
+                  style: AppTheme.bodyStyle(
+                    color: subTextColor,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
             ),
           ],
         ),
       ),
     );
   }
+}
 
-  InputDecoration _buildInputDecoration(String hintText, IconData icon) {
-    final subTextColor = isDark ? Colors.white38 : const Color(0xFF94A3B8);
+class _SmoothFocusField extends StatefulWidget {
+  final bool isDark;
+  final TextEditingController controller;
+  final String hintText;
+  final IconData icon;
+  final int maxLines;
+  final TextInputType? keyboardType;
+  final TextInputAction textInputAction;
+  final String? Function(String?) validator;
 
-    return InputDecoration(
-      hintText: hintText,
-      hintStyle: TextStyle(color: subTextColor, fontSize: 13),
-      prefixIcon: Icon(icon, color: AppTheme.actionBlue, size: 18),
-      filled: true,
-      fillColor: isDark
-          ? Colors.white.withValues(alpha: 0.05)
-          : const Color(0xFFF8FAFC),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(
-          color: isDark
-              ? Colors.white.withValues(alpha: 0.1)
-              : Colors.black.withValues(alpha: 0.1),
+  const _SmoothFocusField({
+    required this.isDark,
+    required this.controller,
+    required this.hintText,
+    required this.icon,
+    this.maxLines = 1,
+    this.keyboardType,
+    required this.textInputAction,
+    required this.validator,
+  });
+
+  @override
+  State<_SmoothFocusField> createState() => _SmoothFocusFieldState();
+}
+
+class _SmoothFocusFieldState extends State<_SmoothFocusField> {
+  final FocusNode _focusNode = FocusNode();
+  bool _focused = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _focusNode.addListener(_onFocusChange);
+  }
+
+  void _onFocusChange() {
+    if (mounted && _focused != _focusNode.hasFocus) {
+      setState(() => _focused = _focusNode.hasFocus);
+    }
+  }
+
+  @override
+  void dispose() {
+    _focusNode.removeListener(_onFocusChange);
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = widget.isDark;
+    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
+    final hintColor = isDark
+        ? Colors.white38
+        : AppTheme.lightTextPrimary.withValues(alpha: 0.45);
+    final baseBorderColor = isDark
+        ? Colors.white.withValues(alpha: 0.12)
+        : Colors.black.withValues(alpha: 0.12);
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOut,
+      decoration: BoxDecoration(
+        color: isDark
+            ? Colors.white.withValues(alpha: 0.03)
+            : Colors.black.withValues(alpha: 0.02),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: _focused ? AppTheme.actionBlue : baseBorderColor,
+          width: _focused ? 1.5 : 1.0,
         ),
       ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(
-          color: isDark
-              ? Colors.white.withValues(alpha: 0.1)
-              : Colors.black.withValues(alpha: 0.1),
+      child: TextFormField(
+        focusNode: _focusNode,
+        controller: widget.controller,
+        style: AppTheme.bodyStyle(color: textColor, fontSize: 13.5),
+        maxLines: widget.maxLines,
+        keyboardType: widget.keyboardType,
+        textInputAction: widget.textInputAction,
+        validator: widget.validator,
+        decoration: InputDecoration(
+          hintText: widget.hintText,
+          hintStyle: AppTheme.bodyStyle(color: hintColor, fontSize: 13),
+          prefixIcon: Icon(widget.icon, color: AppTheme.actionBlue, size: 18),
+          border: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          errorBorder: InputBorder.none,
+          focusedErrorBorder: InputBorder.none,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: 14,
+          ),
         ),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Color(0xFF3B82F6), width: 1.5),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Colors.redAccent, width: 1),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
       ),
     );
   }

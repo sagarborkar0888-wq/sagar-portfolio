@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
 
-class ContactPrimaryCta extends StatelessWidget {
+class ContactPrimaryCta extends StatefulWidget {
   final bool isDark;
-  final Function(String) onLaunch;
+  final void Function(String url) onLaunch;
 
   const ContactPrimaryCta({
     super.key,
@@ -12,77 +13,88 @@ class ContactPrimaryCta extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final textColor = isDark ? Colors.white : AppTheme.lightTextPrimary;
-    final subTextColor = isDark ? Colors.white70 : const Color(0xFF475569);
+  State<ContactPrimaryCta> createState() => _ContactPrimaryCtaState();
+}
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: isDark
-              ? [
-                  const Color(0xFF1E1B4B).withValues(alpha: 0.6),
-                  AppTheme.lightTextPrimary.withValues(alpha: 0.8),
-                ]
-              : [const Color(0xFFEFF6FF), const Color(0xFFF3E8FF)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+class _ContactPrimaryCtaState extends State<ContactPrimaryCta> {
+  bool _isPressed = false;
+
+  static const String _startProjectMessage = '''
+Project Inquiry
+
+Hi Sagar,
+
+I found your portfolio and I'm interested in working with you.
+
+Project Details:
+- Project Type: (App / Website / Both)
+- Features Required:
+- Budget:
+- Timeline:
+
+Additional Information:
+(Briefly explain your idea or goal)
+
+Looking forward to your response.
+
+Thank you.
+''';
+
+  @override
+  Widget build(BuildContext context) {
+    final textColor = widget.isDark ? Colors.white : AppTheme.lightTextPrimary;
+
+    return Column(
+      children: [
+        Text(
+          'Ready to turn your idea into a real application?',
+          textAlign: TextAlign.center,
+          style: AppTheme.headingStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: textColor,
+          ),
         ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: const Color(0xFF8B5CF6).withValues(alpha: 0.3),
-        ),
-      ),
-      child: Column(
-        children: [
-          Text(
-            "Ready to Build Something?",
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: textColor,
+        const SizedBox(height: 16),
+        Listener(
+          onPointerDown: (_) => setState(() => _isPressed = true),
+          onPointerUp: (_) => setState(() => _isPressed = false),
+          onPointerCancel: (_) => setState(() => _isPressed = false),
+          child: AnimatedScale(
+            scale: _isPressed ? 0.98 : 1.0,
+            duration: const Duration(milliseconds: 120),
+            curve: Curves.easeOut,
+            child: ElevatedButton.icon(
+              onPressed: () {
+                final url =
+                    '${AppConstants.whatsappBaseUrl}?text=${Uri.encodeComponent(_startProjectMessage)}';
+                widget.onLaunch(url);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppTheme.actionBlue,
+                foregroundColor: Colors.white,
+                elevation: 0,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 14,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+              label: Text(
+                'Start a Project',
+                style: AppTheme.bodyStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                  color: Colors.white,
+                ),
+              ),
             ),
           ),
-          const SizedBox(height: 6),
-          Text(
-            "Let's turn your idea into a real application.",
-            style: TextStyle(color: subTextColor, fontSize: 13.5),
-          ),
-          const SizedBox(height: 18),
-          Wrap(
-            spacing: 12,
-            runSpacing: 10,
-            alignment: WrapAlignment.center,
-            children: [
-              ElevatedButton.icon(
-                onPressed: () => onLaunch(
-                  "https://wa.me/918788357452?text=🚀%20Project%20Inquiry%0A%0AHi%20Sagar%20👋%0A%0AI%20found%20your%20portfolio%20and%20I%E2%80%99m%20interested%20in%20working%20with%20you.%0A%0A📝%20Project%20Details:%0A%E2%80%A2%20Project%20Type:%20(App%20/%20Website%20/%20Both)%0A%E2%80%A2%20Features%20Required:%20%0A%E2%80%A2%20Budget:%20%0A%E2%80%A2%20Timeline:%20%0A%0A💡%20Additional%20Information:%0A(Briefly%20explain%20your%20idea%20or%20goal)%0A%0ALooking%20forward%20to%20your%20response.%0A%0AThank%20you.",
-                ),
-                icon: const Text("🔥", style: TextStyle(fontSize: 15)),
-                label: const Text(
-                  "Start a Project",
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-              OutlinedButton.icon(
-                onPressed: () => onLaunch(
-                  "https://wa.me/918788357452?text=Hi%20Sagar%20👋%0A%0AI%20came%20across%20your%20portfolio%20and%20I%E2%80%99d%20like%20to%20connect%20with%20you.%0A%0AI%20have%20a%20small%20idea%20and%20wanted%20to%20discuss%20it%20with%20you.%0A%0ACan%20we%20chat%3F%20😊",
-                ),
-                icon: const Text("💬", style: TextStyle(fontSize: 15)),
-                label: Text(
-                  "Let’s Talk",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: textColor,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

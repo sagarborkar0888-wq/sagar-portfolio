@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/app_theme.dart';
 
 class RotatingRoleWidget extends StatefulWidget {
@@ -9,7 +10,8 @@ class RotatingRoleWidget extends StatefulWidget {
   State<RotatingRoleWidget> createState() => _RotatingRoleWidgetState();
 }
 
-class _RotatingRoleWidgetState extends State<RotatingRoleWidget> {
+class _RotatingRoleWidgetState extends State<RotatingRoleWidget>
+    with RouteAware {
   static const List<String> _roles = [
     'Flutter Developer',
     'Android Developer',
@@ -19,10 +21,29 @@ class _RotatingRoleWidgetState extends State<RotatingRoleWidget> {
 
   int _currentIndex = 0;
   Timer? _timer;
+  ModalRoute<void>? _subscribedRoute;
 
   @override
   void initState() {
     super.initState();
+    _startTimer();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route != null && route != _subscribedRoute) {
+      if (_subscribedRoute != null) {
+        appRouteObserver.unsubscribe(this);
+      }
+      _subscribedRoute = route;
+      appRouteObserver.subscribe(this, route);
+    }
+  }
+
+  void _startTimer() {
+    _timer?.cancel();
     _timer = Timer.periodic(const Duration(milliseconds: 2500), (timer) {
       if (mounted) {
         setState(() {
@@ -33,7 +54,19 @@ class _RotatingRoleWidgetState extends State<RotatingRoleWidget> {
   }
 
   @override
+  void didPushNext() {
+    _timer?.cancel();
+    _timer = null;
+  }
+
+  @override
+  void didPopNext() {
+    _startTimer();
+  }
+
+  @override
   void dispose() {
+    appRouteObserver.unsubscribe(this);
     _timer?.cancel();
     super.dispose();
   }

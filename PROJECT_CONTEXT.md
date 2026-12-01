@@ -264,3 +264,82 @@ Configured globally in `AppTheme.darkTheme` and `AppTheme.lightTheme`:
 - **Verification:**
   - Passed `flutter analyze` with 0 issues.
   - Passed `flutter build web`.
+
+### [2026-12-01 - Updated App Development Pricing & India/International Toggle]
+**Balanced Solo Developer Pricing (`pricing_section.dart`, `pricing_data.dart`, `home_section.dart`)**
+- **Market Toggle (`India (INR)` vs `International (USD)`):**
+  - Added interactive currency/market switch on `PricingSection` (and synced inside the Cost Estimator) so each market sees its own realistic pricing without showing low INR equivalents to international clients.
+- **Updated Packages & Screen Counts:**
+  - **Basic App:** 3–4 Screens | `₹15,000 – ₹25,000` (India) / `$500 – $900` (International) | 5–10 Days (UI/offline, no backend/login)
+  - **Standard App (Recommended):** 5–7 Screens (Auth + 3–4 Core Screens) | `₹35,000 – ₹60,000` (India) / `$1,200 – $2,200` (International) | 2–3 Weeks (Auth, Supabase/Firebase, REST API)
+  - **Advanced App:** 8–12 Screens | `₹70,000 – ₹1,25,000+` (India) / `$2,500 – $4,500+` (International) | 3–6 Weeks
+  - **Custom App:** 13+ Screens (Custom Quote)
+- **Updated Add-Ons, Extra Screens & Payment Terms:**
+  - Web Admin Panel: `₹25,000 – ₹60,000` (India) / `$900 – $2,000` (International)
+  - Extra Screen rates split by complexity (`₹2,500 – ₹4,000` / `$80 – $150` static UI; `₹5,000 – ₹8,000` / `$180 – $300` dynamic API/DB). Payments, Real-Time Chat, Maps/Tracking & Video quoted separately.
+  - Updated Payment Terms for UPI/NEFT (India) vs Skydo/Razorpay Export/Wise Business milestones (International).
+- **Synced `HomeSection` & `PricingData`:**
+  - Updated Home Pricing card summary to `Basic (3–4 Screens) • Standard (5–7) • Advanced (8–12) • Custom (13+)` and updated `PricingData.packages`.
+- **Verification:**
+  - Passed `flutter analyze` with 0 issues.
+  - Passed `flutter build web`.
+
+### [2026-12-01 - Projects Screen Update (MockTestProX Play Store, OfficialFarm, MusicProX)]
+**Projects Catalog Update (`lib/features/projects/presentation/screens/projects_section.dart` & `lib/data/sources/projects_data.dart`)**
+- **MockTestProX:** Updated status from `In Development` to `Published on Play Store` and added Google Play Store URL (`https://play.google.com/store/apps/details?id=com.mocktestprox.app&pcampaignid=web_share`), plus direct `View on Play Store` link on the compact card and details modal.
+- **OfficialFarm:** Added new project entry (`In Development`, AgriTech / Farm Management).
+- **MusicProX:** Added new project entry (`In Development`, Media & Music Streaming).
+- **Empty Image Guard:** Handled empty `imagePath` cleanly with `Icons.apps_rounded` fallback in project cards and details modal.
+- **App Icons Asset Folder (`assets/app_icons/` & `pubspec.yaml`):**
+  - Created `assets/app_icons/` and added all 4 app icons (`socialprox_icon.webp`, `mocktestprox_icon.webp`, `officialfarm_icon.jpg`, `musicprox_icon.jpg`).
+  - Registered `assets/app_icons/` in `pubspec.yaml` and wired all 4 projects in `projects_section.dart` and `projects_data.dart`.
+- **Verification:**
+  - Passed `flutter analyze` with 0 issues.
+
+### [2026-12-01 - Home Hero Editorial Redesign & Performance Pass]
+**Modular Hero Architecture (`lib/features/home/presentation/widgets/hero_section.dart`, `hero_dot_pattern.dart`, `hero_floating_chip.dart` & `home_section.dart`)**
+- **Background & Parallax Typography:**
+  - Added static dot-grid `CustomPainter` (`HeroDotPattern`, `shouldRepaint => false`) and 3 flowing sine-wave lines (`HeroWaveLines`, `CustomPainter` with `10s` `AnimationController` repaint listenable, `9px` path sampling, `AppTheme.actionBlue` / `primaryBlue` / muted neutral, paused on scroll >= `520px` and `MediaQuery.disableAnimations`), wrapped in `RepaintBoundary` & `IgnorePointer`.
+  - Tightened Hero top gap (`24px` mobile / `28px` desktop below header by removing extra top `SizedBox` in `home_section.dart` and setting `stageHeight` to `176px`/`200px`).
+  - Rendered giant `SAGAR BORKAR` Space Grotesk display typography behind the portrait in low-contrast `AppTheme` tint with `450ms` load fade+slide and scroll-driven parallax (`ValueNotifier<double>` + `ValueListenableBuilder`, zero whole-page `setState`).
+- **Portrait & Floating Tech Icon Chips:**
+  - Clean `1px`-bordered circular portrait frame (`136px` mobile / `160px` desktop, `ClipOval` + `BoxFit.cover`, `Alignment(0, 0.08)`, `precacheImage` + `cacheWidth`-only to preserve `1536×2048` 3:4 aspect ratio) and `400ms` scale (`0.96 -> 1.0`) + fade entrance.
+  - Added all 6 thin-bordered Material icon chips on both desktop (`20px` icon) and mobile (`16px` icon, 3-left / 3-right ring) (`code`, `phone_android`, `storage_outlined`, `cloud_outlined`, `brush_outlined`, `rocket_launch_outlined`) with staggered entrance (`70ms` intervals), `150ms` desktop hover lift, and one shared `3.8s` floating `AnimationController` wrapped in `RepaintBoundary` that pauses automatically when scrolled past `520px` or when `MediaQuery.disableAnimations` is enabled.
+- **Preserved CTAs & Navigation:**
+  - Retained `RotatingRoleWidget`, subtitle, and both existing Hero CTAs (`Explore Featured Work`, `Discuss a Project`).
+- **Verification:**
+  - Passed `flutter analyze` with 0 issues.
+  - Passed `flutter build web`.
+
+### [2026-12-01 - Navigation Performance Fixes 1 & 2]
+**Route-Aware Animation Pausing & Slide-Only Transitions (`app_routes.dart`, `app.dart`, `hero_section.dart`, `animated_typing_role.dart`, `ui_helper.dart`)**
+- **Fix 1 — Pause Home Animations When Covered:**
+  - Added `appRouteObserver` in `lib/core/routes/app_routes.dart` and wired `navigatorObservers: [appRouteObserver]` in `MyApp` (`lib/app.dart`).
+  - Implemented `RouteAware` in `HomeHeroSection` and `RotatingRoleWidget` to pause `_floatController`, `_waveController`, and the `2.5s` `Timer.periodic` in `didPushNext()`, and resume in `didPopNext()`.
+- **Fix 2 — Fast Slide-Only Route Transition:**
+  - Updated `UiHelper.navigateWithSlideTransition` and `AppRoutes.buildSlideRoute` to set `opaque: true`, `maintainState: true`, `Curves.easeOutCubic`, `280 ms` forward / `240 ms` reverse, and slide-only (`SlideTransition` without full-page `FadeTransition`).
+- **Verification:**
+  - Passed `flutter analyze` with 0 issues.
+  - Passed `flutter build web`.
+
+### [2026-12-01 - Contact Screen Editorial Redesign & Performance Pass]
+**Contact Screen (`lib/features/contact/presentation/screens/contact_section.dart` & `widgets/`)**
+- **Structure & Responsive Flow:**
+  - Replaced `SingleChildScrollView` + `Column` with `CustomScrollView` + `SliverPadding` + `SliverList`.
+  - **Header (`ContactHero`):** Single availability pill (`Available for freelance and collaboration`), Space Grotesk `"Let's Work Together"`, Inter subtitle.
+  - **Main Split:** Desktop (`>= 768 px`) shows divider-separated `ContactInfoCard` (Direct Contact + Social links) on the left and `ContactFormCard` on the right; Mobile (`< 768 px`) stacks `ContactFormCard` first, then `ContactInfoCard`.
+  - **How It Works Strip (`ContactWorkflowCard`):** Card-free 5-step row on desktop / stacked list with thin `1px` dividers on mobile.
+  - **Closing CTA (`ContactPrimaryCta`):** One closing line + solid `AppTheme.actionBlue` `"Start a Project"` button (plain-text WhatsApp).
+- **Scoped Form State & Performance:**
+  - Moved `_formKey`, `TextEditingController`s, and `_isSubmitting` inside `ContactFormCard` (disposed cleanly, zero whole-page `setState`).
+  - Added single `300 ms` `ContactFadeSlide` entrance wrapper (`RepaintBoundary`), removed all emojis, gradients, neon glows, and heavy `BoxShadow`s.
+  - Deleted 4 unused widget files: `contact_services_grid.dart`, `contact_featured_project_card.dart`, `contact_availability_card.dart`, `contact_action_bar.dart`.
+- **Contact Screen Enhancements (Portrait, Icons, Client Info, FAQ, Micro-interactions):**
+  - `ContactHero` (`lib/features/contact/presentation/widgets/contact_hero.dart`): Added circular portrait (`assets/images/sagar_borkar_Sg.webp`, `ClipOval`, `BoxFit.cover`, `Alignment(0, 0.08)`, `1px` `AppTheme.actionBlue` border, `96px` mobile / `120px` desktop, `cacheWidth`-only `2x`, `precacheImage`), `Icons.check_circle_outline` + `2s` pulsing `AppTheme.statusGreen` dot (`RepaintBoundary`, paused via `RouteAware` and `MediaQuery.disableAnimations`), two-line intro, tappable Play Store proof links (`SocialProX`, `MockTestProX`), and `See pricing` link.
+  - `ContactInfoCard` (`lib/features/contact/presentation/widgets/contact_info_card.dart`): Added `36x36px` thin-bordered rounded square Material icon boxes, `Icons.arrow_outward` on tappable rows, `India • Mon to Sat, IST` location/hours line, and `150ms` `-2.5px` desktop hover lift.
+  - `ContactWorkflowCard` (`lib/features/contact/presentation/widgets/contact_workflow_card.dart`): Added one Material icon per step.
+  - `ContactFaqList` (`lib/features/contact/presentation/widgets/contact_faq_list.dart`): Added 4 collapsible `ExpansionTile` FAQs with thin dividers (no cards).
+  - `ContactFormCard` & `ContactPrimaryCta`: Added `200ms` focus border transition (`_SmoothFocusField`) and `0.98` button press scale.
+- **Verification:**
+  - Passed `flutter analyze` with 0 issues.
+  - Passed `flutter build web`.

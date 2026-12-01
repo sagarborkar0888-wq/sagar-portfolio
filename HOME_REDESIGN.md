@@ -173,3 +173,11 @@ Please choose your preferred redesign direction:
 - **Option 3: Product-Led / Creator Studio**
 
 Once you select a direction, we will proceed to **Step 2** and implement the changes in clean, verifiable commits on branch `home-redesign`, running `flutter analyze` after each step.
+
+---
+
+## 6. Implemented Hero Upgrade (2026-12-01)
+
+- **Modular Hero Widgets:** Split into `hero_section.dart`, `hero_dot_pattern.dart`, and `hero_floating_chip.dart` under `lib/features/home/presentation/widgets/`.
+- **Visuals:** Static `CustomPainter` dot grid background, 3 thin flowing sine-wave lines (`HeroWaveLines`, `CustomPainter` + `10 s` controller), low-contrast giant `SAGAR BORKAR` Space Grotesk backdrop with scroll parallax (`ValueNotifier<double>`), clean `1px`-bordered circular portrait frame (`136 px` mobile / `160 px` desktop, `24 px` / `28 px` below header, `Alignment(0, 0.08)`, `precacheImage` + `cacheWidth`-only), and all 6 Material icon chips on both desktop and mobile (`1px` border, `AppTheme.actionBlue`, `150 ms` hover lift).
+- **Zero-Lag Animation:** Single entrance controller + single shared `3.8 s` floating controller wrapped in `RepaintBoundary`, paused automatically via scroll-offset check (`>= 520 px`) and `MediaQuery.disableAnimations`.

@@ -14,13 +14,15 @@ class _PricingSectionState extends State<PricingSection> {
   final ScrollController _scrollController = ScrollController();
 
   // Project Estimator State
+  bool _isInternational = false; // false = India (INR), true = International (USD)
   int _selectedTierIndex = 1; // Default to Standard App (index 1)
-  int _selectedScreenIndex = 1; // Default to 5-10 screens
+  int _selectedScreenIndex = 1; // Default to 5-7 screens
 
   static const List<String> screenRanges = [
-    '2–4 Screens',
-    '5–10 Screens',
-    '11–20+ Screens',
+    '3–4 Screens',
+    '5–7 Screens',
+    '8–12 Screens',
+    '13+ Screens',
   ];
 
   @override
@@ -59,8 +61,12 @@ class _PricingSectionState extends State<PricingSection> {
 
   void _openProjectInquiry({String? packageTitle, String? estimatedPrice}) {
     final title = packageTitle ?? 'Standard App';
-    final price = estimatedPrice ?? '₹25,000 – ₹60,000';
+    final defaultPrice =
+        _isInternational ? '\$1,200 – \$2,200' : '₹35,000 – ₹60,000';
+    final price = estimatedPrice ?? defaultPrice;
     final screens = screenRanges[_selectedScreenIndex];
+    final market =
+        _isInternational ? 'International (USD)' : 'India (INR)';
 
     final message =
         """
@@ -71,6 +77,7 @@ class _PricingSectionState extends State<PricingSection> {
 I am interested in starting a project with you!
 
 📌 *Selected Details:*
+- Market: $market
 - Package: $title
 - Estimated Price: $price
 - Screens: $screens
@@ -148,176 +155,15 @@ Thank you!
                       title: 'App Development Packages',
                       icon: Icons.phone_android_rounded,
                       isDark: isDark,
-                      badgeText: 'Starting Rates',
+                      badgeText: _isInternational
+                          ? 'International (USD)'
+                          : 'India (INR)',
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 10),
+                    _buildMarketToggle(isDark),
+                    const SizedBox(height: 14),
 
-                    if (isMobile) ...[
-                      _buildPricingCard(
-                        title: 'Basic App',
-                        priceInr: '₹10,000 – ₹25,000',
-                        priceUsd: '\$120 – \$300',
-                        screens: '2–4 Screens',
-                        delivery: '5–10 Days',
-                        revisions: '1 Revision',
-                        support: '7 Days Bug Fix Support',
-                        features: [
-                          'Clean & Responsive UI',
-                          'Basic/Core Features Based on Agreed Scope',
-                          'Material 3 UI',
-                          'Clean Source Code',
-                          'Signed APK/AAB Build',
-                          'Basic Testing',
-                        ],
-                        notIncludedFeatures: [
-                          'Complex backend',
-                          'Advanced API integrations',
-                          'Advanced authentication',
-                          'Admin panel',
-                          'Complex 3rd-party integrations',
-                        ],
-                        isRecommended: false,
-                        isDark: isDark,
-                      ),
-                      const SizedBox(height: 14),
-                      _buildPricingCard(
-                        title: 'Standard App',
-                        priceInr: '₹25,000 – ₹60,000',
-                        priceUsd: '\$300 – \$750',
-                        screens: '5–10 Screens',
-                        delivery: '10–18 Days',
-                        revisions: '2 Revisions',
-                        support: '14 Days Bug Fix Support',
-                        features: [
-                          'Clean & Responsive UI',
-                          'Improved Material 3 UI/UX',
-                          'User Auth (Login/Signup)',
-                          'REST API Integration',
-                          'Database Setup',
-                          'Supabase/Firebase Integration',
-                          'Core Business/App Logic',
-                          'Clean & Maintainable Code',
-                          'Signed APK/AAB Build',
-                          'Testing & Bug Fixing',
-                        ],
-                        isRecommended: true,
-                        isDark: isDark,
-                      ),
-                      const SizedBox(height: 14),
-                      _buildPricingCard(
-                        title: 'Advanced App',
-                        priceInr: '₹60,000 – ₹1,50,000+',
-                        priceUsd: '\$750 – \$1,800+',
-                        screens: '11–20+ Screens',
-                        delivery: '3–5 Weeks',
-                        revisions: '2–3 Revisions',
-                        support: '30 Days Bug Fix Support',
-                        features: [
-                          'Standard package capabilities, plus advanced features based on project scope',
-                          'Scalable App Architecture',
-                          'Advanced/Custom Features Based on Project Scope',
-                          'Advanced API & Database Integration',
-                          'Premium UI/UX',
-                          'Animations & Micro-interactions',
-                          'Performance Optimization',
-                          'Advanced Authentication',
-                          'Production Preparation',
-                          'Signed APK/AAB Build',
-                          'Testing & Performance Checks',
-                          'Priority Launch Support',
-                        ],
-                        isRecommended: false,
-                        isDark: isDark,
-                      ),
-                    ] else ...[
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: _buildPricingCard(
-                              title: 'Basic App',
-                              priceInr: '₹10,000 – ₹25,000',
-                              priceUsd: '\$120 – \$300',
-                              screens: '2–4 Screens',
-                              delivery: '5–10 Days',
-                              revisions: '1 Revision',
-                              support: '7 Days Bug Fix Support',
-                              features: [
-                                'Clean & Responsive UI',
-                                'Basic/Core Features Based on Agreed Scope',
-                                'Material 3 UI',
-                                'Clean Source Code',
-                                'Signed APK/AAB Build',
-                                'Basic Testing',
-                              ],
-                              notIncludedFeatures: [
-                                'Complex backend',
-                                'Advanced API integrations',
-                                'Advanced authentication',
-                                'Admin panel',
-                                'Complex 3rd-party integrations',
-                              ],
-                              isRecommended: false,
-                              isDark: isDark,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: _buildPricingCard(
-                              title: 'Standard App',
-                              priceInr: '₹25,000 – ₹60,000',
-                              priceUsd: '\$300 – \$750',
-                              screens: '5–10 Screens',
-                              delivery: '10–18 Days',
-                              revisions: '2 Revisions',
-                              support: '14 Days Bug Fix Support',
-                              features: [
-                                'Clean & Responsive UI',
-                                'Improved Material 3 UI/UX',
-                                'User Auth (Login/Signup)',
-                                'REST API Integration',
-                                'Database Setup',
-                                'Supabase/Firebase Integration',
-                                'Core Business/App Logic',
-                                'Clean & Maintainable Code',
-                                'Signed APK/AAB Build',
-                                'Testing & Bug Fixing',
-                              ],
-                              isRecommended: true,
-                              isDark: isDark,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: _buildPricingCard(
-                              title: 'Advanced App',
-                              priceInr: '₹60,000 – ₹1,50,000+',
-                              priceUsd: '\$750 – \$1,800+',
-                              screens: '11–20+ Screens',
-                              delivery: '3–5 Weeks',
-                              revisions: '2–3 Revisions',
-                              support: '30 Days Bug Fix Support',
-                              features: [
-                                'Standard package capabilities, plus advanced features based on project scope',
-                                'Scalable App Architecture',
-                                'Advanced/Custom Features Based on Project Scope',
-                                'Advanced API & Database Integration',
-                                'Premium UI/UX',
-                                'Animations & Micro-interactions',
-                                'Performance Optimization',
-                                'Advanced Authentication',
-                                'Production Preparation',
-                                'Signed APK/AAB Build',
-                                'Testing & Performance Checks',
-                                'Priority Launch Support',
-                              ],
-                              isRecommended: false,
-                              isDark: isDark,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                    _buildPackagesLayout(isDark, isMobile),
 
                     const SizedBox(height: 24),
 
@@ -742,6 +588,175 @@ Thank you!
     );
   }
 
+  // MARKET CURRENCY TOGGLE (India INR vs International USD)
+  Widget _buildMarketToggle(bool isDark) {
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: isDark ? AppTheme.darkSurface : Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.1)
+              : Colors.black.withValues(alpha: 0.1),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildToggleButton(
+            label: 'India (INR)',
+            selected: !_isInternational,
+            isDark: isDark,
+            onTap: () => setState(() => _isInternational = false),
+          ),
+          _buildToggleButton(
+            label: 'International (USD)',
+            selected: _isInternational,
+            isDark: isDark,
+            onTap: () => setState(() => _isInternational = true),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildToggleButton({
+    required String label,
+    required bool selected,
+    required bool isDark,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(9),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        decoration: BoxDecoration(
+          color: selected ? AppTheme.primaryBlue : Colors.transparent,
+          borderRadius: BorderRadius.circular(9),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: selected
+                ? Colors.white
+                : (isDark ? Colors.white70 : Colors.black87),
+          ),
+        ),
+      ),
+    );
+  }
+
+  // DATA-DRIVEN PACKAGES LAYOUT (Mobile stacked vs Tablet/Desktop row)
+  Widget _buildPackagesLayout(bool isDark, bool isMobile) {
+    final cards = [
+      _buildPricingCard(
+        title: 'Basic App',
+        priceInr: '₹15,000 – ₹25,000',
+        priceUsd: '\$500 – \$900',
+        screens: '3–4 Screens',
+        delivery: '5–10 Days',
+        revisions: '1 Revision',
+        support: '7 Days Bug Fix Support',
+        features: const [
+          'Clean & Responsive Material 3 UI',
+          'Static / Local Data (Offline)',
+          'Core App Navigation & Flows',
+          'Clean Source Code',
+          'Signed APK/AAB Build',
+          'Basic Testing',
+        ],
+        notIncludedFeatures: const [
+          'Backend / Database setup',
+          'User authentication (Login)',
+          'REST API integrations',
+          'Payments, Chat, Maps, Video',
+          'Web Admin Panel',
+        ],
+        isRecommended: false,
+        isDark: isDark,
+      ),
+      _buildPricingCard(
+        title: 'Standard App',
+        priceInr: '₹35,000 – ₹60,000',
+        priceUsd: '\$1,200 – \$2,200',
+        screens: '5–7 Screens',
+        delivery: '2–3 Weeks',
+        revisions: '2 Revisions',
+        support: '14 Days Bug Fix Support',
+        features: const [
+          '5–7 Screens (Auth + 3–4 Core Screens)',
+          'Improved Material 3 UI/UX',
+          'User Auth (Login/Signup)',
+          'REST API Integration',
+          'Supabase / Firebase Setup',
+          'Core Business / App Logic',
+          'Clean & Maintainable Code',
+          'Signed APK/AAB & Store Prep',
+          'Testing & Bug Fixing',
+        ],
+        notIncludedFeatures: const [
+          'Payments, Real-Time Chat, Maps, Video',
+          'Web Admin Panel (Optional Add-On)',
+        ],
+        isRecommended: true,
+        isDark: isDark,
+      ),
+      _buildPricingCard(
+        title: 'Advanced App',
+        priceInr: '₹70,000 – ₹1,25,000+',
+        priceUsd: '\$2,500 – \$4,500+',
+        screens: '8–12 Screens',
+        delivery: '3–6 Weeks',
+        revisions: '2–3 Revisions',
+        support: '30 Days Priority Support',
+        features: const [
+          'All Standard Capabilities Included',
+          'Scalable Modular Architecture',
+          'Advanced Auth, APIs & Database',
+          'Custom UI/UX & Smooth Animations',
+          'Performance Optimization (60 FPS)',
+          'Production Preparation & Release',
+          'Signed APK/AAB Build',
+          'Testing & Performance Checks',
+          'Priority Launch Support',
+        ],
+        notIncludedFeatures: const [
+          '13+ Screens (Custom Quote)',
+          'Payments, Chat, Maps, Video (Quoted)',
+        ],
+        isRecommended: false,
+        isDark: isDark,
+      ),
+    ];
+
+    if (isMobile) {
+      return Column(
+        children: [
+          cards[0],
+          const SizedBox(height: 14),
+          cards[1],
+          const SizedBox(height: 14),
+          cards[2],
+        ],
+      );
+    }
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: cards[0]),
+        const SizedBox(width: 12),
+        Expanded(child: cards[1]),
+        const SizedBox(width: 12),
+        Expanded(child: cards[2]),
+      ],
+    );
+  }
+
   // PRICING CARD WIDGET
   Widget _buildPricingCard({
     required String title,
@@ -756,6 +771,11 @@ Thank you!
     required bool isRecommended,
     required bool isDark,
   }) {
+    final displayPrice = _isInternational ? priceUsd : priceInr;
+    final marketLabel = _isInternational
+        ? 'International / US Rate (USD)'
+        : 'India Client Rate (INR)';
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -821,7 +841,7 @@ Thank you!
           const SizedBox(height: 3),
 
           Text(
-            priceInr,
+            displayPrice,
             style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w800,
@@ -829,7 +849,7 @@ Thank you!
             ),
           ),
           Text(
-            '($priceUsd)',
+            marketLabel,
             style: TextStyle(
               fontSize: 10,
               color: isDark ? Colors.white54 : Colors.black45,
@@ -937,14 +957,14 @@ Thank you!
                 ? ElevatedButton(
                     onPressed: () => _openProjectInquiry(
                       packageTitle: title,
-                      estimatedPrice: priceInr,
+                      estimatedPrice: displayPrice,
                     ),
                     child: const Text('Select Package →'),
                   )
                 : OutlinedButton(
                     onPressed: () => _openProjectInquiry(
                       packageTitle: title,
-                      estimatedPrice: priceInr,
+                      estimatedPrice: displayPrice,
                     ),
                     child: const Text('Select Package →'),
                   ),
@@ -1028,9 +1048,11 @@ Thank you!
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      '₹25,000 – ₹60,000 (\$300 – \$750)',
-                      style: TextStyle(
+                    Text(
+                      _isInternational
+                          ? '\$900 – \$2,000'
+                          : '₹25,000 – ₹60,000',
+                      style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
                         color: AppTheme.secondaryPurple,
@@ -1106,9 +1128,9 @@ Thank you!
           const Divider(height: 10),
           _buildTableRow(
             'UI Screens',
-            '2–4',
-            '5–10',
-            '11–20+ Screens',
+            '3–4',
+            '5–7 (w/ Auth)',
+            '8–12 Screens',
             isDark: isDark,
           ),
           _buildTableRow(
@@ -1124,8 +1146,8 @@ Thank you!
           _buildTableRow(
             'Delivery Time',
             '5–10 Days',
-            '10–18 Days',
-            '3–5 Weeks',
+            '2–3 Weeks',
+            '3–6 Weeks',
             isDark: isDark,
           ),
           _buildTableRow(
@@ -1181,8 +1203,17 @@ Thank you!
           ),
           const SizedBox(height: 6),
           Text(
-            '• Screen limits apply to standard screens. Complex screens, advanced functionality, third-party integrations, additional screens, major revisions, and new requirements may require a separate quote.\n'
-            '• Final pricing is based on project complexity, features, integrations, and overall requirements. The package price is a starting estimate.',
+            _isInternational
+                ? '• Extra Simple UI Screen: \$80 – \$150 / screen\n'
+                    '• Extra Dynamic Screen (API / Database): \$180 – \$300 / screen\n'
+                    '• Custom Apps (13+ Screens): Custom quote based on scope\n'
+                    '• Payment Gateways, Real-Time Chat, Live Maps/Tracking & Video Calls are quoted separately.\n'
+                    '• Package prices are transparent starting estimates finalized before work begins.'
+                : '• Extra Simple UI Screen: ₹2,500 – ₹4,000 / screen\n'
+                    '• Extra Dynamic Screen (API / Database): ₹5,000 – ₹8,000 / screen\n'
+                    '• Custom Apps (13+ Screens): Custom quote based on scope\n'
+                    '• Payment Gateways, Real-Time Chat, Live Maps/Tracking & Video Calls are quoted separately.\n'
+                    '• Package prices are transparent starting estimates finalized before work begins.',
             style: TextStyle(
               fontSize: 10,
               height: 1.45,
@@ -1274,9 +1305,10 @@ Thank you!
             ),
           ),
           child: Text(
-            '• Basic App: 5–10 Days (2–4 standard screens)\n'
-            '• Standard App: 10–18 Days (5–10 standard screens)\n'
-            '• Advanced App: 3–5 Weeks (11–20+ standard screens)\n'
+            '• Basic App: 5–10 Days (3–4 standard screens)\n'
+            '• Standard App: 2–3 Weeks (5–7 screens incl. Auth)\n'
+            '• Advanced App: 3–6 Weeks (8–12 standard screens)\n'
+            '• Custom Apps (13+ Screens): Timeline finalized with quote\n'
             '📌 Delivery timelines may vary based on project complexity, client feedback, approvals, and changes to requirements.',
             style: TextStyle(
               fontSize: 11,
@@ -1427,10 +1459,15 @@ Thank you!
             ),
           ),
           child: Text(
-            '• 50% Advance payment to begin development\n'
-            '• 50% Remaining payment upon final delivery & verification\n'
-            '• Accepted via UPI / Direct Bank Transfer\n'
-            '📌 Advance payments are non-refundable once development begins.',
+            _isInternational
+                ? '• Milestone Schedule: 40% Start / 30% Beta Build / 30% Final Delivery\n'
+                    '• Accepted via Skydo, Razorpay Export Account, or Wise Business (automated FIRA/e-FIRC compliant)\n'
+                    '• All project scopes and UI wireframes are locked before coding begins\n'
+                    '📌 Advance milestone payments are non-refundable once development starts.'
+                : '• 50% Advance payment to begin development\n'
+                    '• 50% Remaining payment upon final delivery & verification\n'
+                    '• Accepted via UPI / Direct Bank Transfer (NEFT / IMPS)\n'
+                    '📌 Advance payments are non-refundable once development begins.',
             style: TextStyle(
               fontSize: 11,
               height: 1.4,
@@ -1482,33 +1519,40 @@ Thank you!
   // 11. 🧮 INTERACTIVE PROJECT COST ESTIMATOR (SYNCHRONIZED TIER & SCREENS)
   Widget _buildEstimatorSection(bool isDark, bool isMobile) {
     final tiers = [
-      {'name': 'Basic App', 'screens': '2–4 Screens'},
-      {'name': 'Standard App', 'screens': '5–10 Screens'},
-      {'name': 'Advanced App', 'screens': '11–20+ Screens'},
-      {'name': 'App + Admin Panel', 'screens': '5–20+ Screens'},
+      {'name': 'Basic App', 'screens': '3–4 Screens'},
+      {'name': 'Standard App', 'screens': '5–7 Screens'},
+      {'name': 'Advanced App', 'screens': '8–12 Screens'},
+      {'name': 'App + Admin Panel', 'screens': '5–12 Screens'},
     ];
 
     String getCalculatedPrice() {
+      if (_selectedScreenIndex == 3) {
+        return 'Custom Quote (13+ Screens)';
+      }
       if (_selectedTierIndex == 0) {
-        return '₹10,000 – ₹25,000 (\$120 – \$300)';
+        return _isInternational ? '\$500 – \$900' : '₹15,000 – ₹25,000';
       } else if (_selectedTierIndex == 1) {
-        return '₹25,000 – ₹60,000 (\$300 – \$750)';
+        return _isInternational ? '\$1,200 – \$2,200' : '₹35,000 – ₹60,000';
       } else if (_selectedTierIndex == 2) {
-        return '₹60,000 – ₹1,50,000+ (\$750 – \$1,800+)';
+        return _isInternational ? '\$2,500 – \$4,500+' : '₹70,000 – ₹1,25,000+';
       } else {
         // App + Admin Panel
         if (_selectedScreenIndex == 0) {
-          return '₹35,000 – ₹60,000 (\$420 – \$750)';
+          return _isInternational ? '\$1,400 – \$2,900' : '₹40,000 – ₹85,000';
         } else if (_selectedScreenIndex == 1) {
-          return '₹50,000 – ₹1,10,000 (\$600 – \$1,350)';
+          return _isInternational ? '\$2,100 – \$4,200' : '₹60,000 – ₹1,20,000';
         } else {
-          return '₹85,000 – ₹2,10,000+ (\$1,050 – \$2,550+)';
+          return _isInternational
+              ? '\$3,400 – \$6,500+'
+              : '₹95,000 – ₹1,85,000+';
         }
       }
     }
 
     final calculatedPrice = getCalculatedPrice();
-    final selectedTierName = tiers[_selectedTierIndex]['name']!;
+    final selectedTierName = _selectedScreenIndex == 3
+        ? 'Custom App (13+ Screens)'
+        : tiers[_selectedTierIndex]['name']!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1540,13 +1584,15 @@ Thank you!
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Select your desired requirements to estimate package & starting costs:',
+                'Select your market & desired requirements to estimate starting costs:',
                 style: TextStyle(
                   fontSize: 11,
                   color: isDark ? Colors.white60 : Colors.black54,
                 ),
               ),
               const SizedBox(height: 10),
+              _buildMarketToggle(isDark),
+              const SizedBox(height: 12),
 
               Text(
                 'Step 1: Select App Type',
@@ -1618,13 +1664,11 @@ Thank you!
                           _selectedScreenIndex = index;
                           // Synchronize tier index based on selected Screen Range
                           if (index == 0 && _selectedTierIndex != 3) {
-                            _selectedTierIndex = 0; // Basic App
-                          } else if (index == 1 && _selectedTierIndex == 0) {
-                            _selectedTierIndex = 1; // Standard App
-                          } else if (index == 2 &&
-                              (_selectedTierIndex == 0 ||
-                                  _selectedTierIndex == 1)) {
-                            _selectedTierIndex = 2; // Advanced App
+                            _selectedTierIndex = 0; // Basic App (3-4 screens)
+                          } else if (index == 1 && _selectedTierIndex != 3) {
+                            _selectedTierIndex = 1; // Standard App (5-7 screens)
+                          } else if (index == 2 && _selectedTierIndex != 3) {
+                            _selectedTierIndex = 2; // Advanced App (8-12 screens)
                           }
                         });
                       }
@@ -1660,7 +1704,9 @@ Thank you!
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Estimated Price:',
+                          _isInternational
+                              ? 'Estimated Price (International USD):'
+                              : 'Estimated Price (India INR):',
                           style: TextStyle(
                             fontSize: 9,
                             color: isDark ? Colors.white54 : Colors.black45,

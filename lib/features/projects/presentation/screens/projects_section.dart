@@ -43,7 +43,7 @@ class ProjectsSection extends StatefulWidget {
       subtitle: 'Cross-platform Social Media Application',
       description:
           'A real-world cross-platform social media application with real-time chat, posts, media sharing, and instant feed updates.',
-      imagePath: 'assets/images/premium_futuristic_S_transparent.webp',
+      imagePath: 'assets/app_icons/socialprox_icon.webp',
       technologies: ['Flutter', 'Dart', 'Supabase', 'Cloudinary', 'REST APIs'],
       features: [
         '💬 Real-time Chat & Direct Messaging',
@@ -63,15 +63,51 @@ class ProjectsSection extends StatefulWidget {
       subtitle: 'Competitive Exam Prep & Mock Test App',
       description:
           'A competitive exam preparation and mock-test application built for exams such as NEET, JEE, SSC, UPSC, Banking, and Railway with practice tests & analytics.',
-      imagePath: 'assets/images/MockTestProx_.webp',
+      imagePath: 'assets/app_icons/mocktestprox_icon.webp',
       technologies: ['Flutter', 'Dart', 'Riverpod', 'Supabase'],
       features: [
         '📝 Practice Tests & Mock Exams (NEET, JEE, SSC, UPSC, Banking, Railway)',
         '📊 Exam-Focused Analytics & Performance Tracking',
         '⚡ Riverpod State Management & Supabase Integration',
       ],
-      status: '🚧 In Development',
+      status: '📱 Published on Play Store',
       category: 'Education / Exam Preparation',
+      projectUrl:
+          'https://play.google.com/store/apps/details?id=com.mocktestprox.app&pcampaignid=web_share',
+      isFeatured: false,
+    ),
+    ProjectItem(
+      id: 'officialfarm',
+      title: 'OfficialFarm',
+      subtitle: 'Smart Agriculture & Farm Management App',
+      description:
+          'A modern agriculture and farm operations application built with Flutter to help farmers and agri-businesses track crops, resources, and daily farm workflows.',
+      imagePath: 'assets/app_icons/officialfarm_icon.jpg',
+      technologies: ['Flutter', 'Dart', 'Riverpod', 'Supabase'],
+      features: [
+        'Crop & Farm Activity Tracking',
+        'Resource & Inventory Management',
+        'Offline-First Mobile Experience',
+      ],
+      status: '🚧 In Development',
+      category: 'AgriTech / Farm Management',
+      isFeatured: false,
+    ),
+    ProjectItem(
+      id: 'musicprox',
+      title: 'MusicProX',
+      subtitle: 'Cross-Platform Music Streaming & Player App',
+      description:
+          'A sleek Flutter music streaming and audio player application featuring curated playlists, background audio playback, and smooth media controls.',
+      imagePath: 'assets/app_icons/musicprox_icon.jpg',
+      technologies: ['Flutter', 'Dart', 'Riverpod', 'REST APIs'],
+      features: [
+        'Background Audio Playback & Queue Control',
+        'Curated Playlists & Track Discovery',
+        'Responsive Material 3 Player UI',
+      ],
+      status: '🚧 In Development',
+      category: 'Media & Music Streaming',
       isFeatured: false,
     ),
     ProjectItem(
@@ -202,18 +238,31 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                       color: isDark
                           ? AppTheme.darkBackground
                           : Colors.grey.shade100,
-                      child: Image.asset(
-                        project.imagePath,
-                        fit: BoxFit.contain,
-                        alignment: Alignment.center,
-                        errorBuilder: (context, error, stackTrace) => Center(
-                          child: Icon(
-                            Icons.apps_rounded,
-                            size: 48,
-                            color: AppTheme.primaryBlue.withValues(alpha: 0.5),
-                          ),
-                        ),
-                      ),
+                      child: project.imagePath.isEmpty
+                          ? Center(
+                              child: Icon(
+                                Icons.apps_rounded,
+                                size: 48,
+                                color: AppTheme.primaryBlue.withValues(
+                                  alpha: 0.5,
+                                ),
+                              ),
+                            )
+                          : Image.asset(
+                              project.imagePath,
+                              fit: BoxFit.contain,
+                              alignment: Alignment.center,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  Center(
+                                child: Icon(
+                                  Icons.apps_rounded,
+                                  size: 48,
+                                  color: AppTheme.primaryBlue.withValues(
+                                    alpha: 0.5,
+                                  ),
+                                ),
+                              ),
+                            ),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -737,13 +786,23 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                 width: 80,
                 height: 80,
                 color: isDark ? AppTheme.darkBackground : Colors.grey.shade100,
-                child: Image.asset(
-                  project.imagePath,
-                  fit: BoxFit.contain,
-                  alignment: Alignment.center,
-                  errorBuilder: (context, error, stackTrace) =>
-                      const Center(child: Icon(Icons.apps_rounded, size: 32)),
-                ),
+                child: project.imagePath.isEmpty
+                    ? Center(
+                        child: Icon(
+                          Icons.apps_rounded,
+                          size: 32,
+                          color: AppTheme.primaryBlue.withValues(alpha: 0.6),
+                        ),
+                      )
+                    : Image.asset(
+                        project.imagePath,
+                        fit: BoxFit.contain,
+                        alignment: Alignment.center,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const Center(
+                              child: Icon(Icons.apps_rounded, size: 32),
+                            ),
+                      ),
               ),
             ),
             const SizedBox(width: 12),
@@ -830,6 +889,35 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                       );
                     }).toList(),
                   ),
+                  if (project.projectUrl != null) ...[
+                    const SizedBox(height: 8),
+                    InkWell(
+                      onTap: () => _launchURL(project.projectUrl),
+                      borderRadius: BorderRadius.circular(6),
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 2),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.shop_rounded,
+                              size: 13,
+                              color: AppTheme.primaryBlue,
+                            ),
+                            SizedBox(width: 4),
+                            Text(
+                              'View on Play Store',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.primaryBlue,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
